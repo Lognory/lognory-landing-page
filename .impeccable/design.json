@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T01:05:00+03:00",
+  "title": "Design System: Lognory",
+  "extensions": {
+    "colorMeta": {
+      "sapphire-blue": {
+        "role": "primary",
+        "displayName": "Sapphire Blue",
+        "canonical": "#2563EB",
+        "tonalRamp": ["#172554", "#1E3A8A", "#1E40AF", "#1D4ED8", "#2563EB", "#3B82F6", "#60A5FA", "#BFDBFE", "#EFF6FF"]
+      },
+      "midnight-navy": {
+        "role": "neutral",
+        "displayName": "Midnight Navy",
+        "canonical": "#0B1221",
+        "tonalRamp": ["#060B14", "#080E1A", "#0B1221", "#0F172A", "#111C33", "#1E293B", "#334155", "#64748B", "#CBD5E1"]
+      },
+      "slate-subtle": {
+        "role": "neutral",
+        "displayName": "Slate Subtle",
+        "canonical": "#F8FAFC",
+        "tonalRamp": ["#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0", "#F1F5F9", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline (Manrope 800)." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings (Manrope 700)." },
+      "title": { "displayName": "Title", "purpose": "Card and step headings." },
+      "body": { "displayName": "Body", "purpose": "Plain shopkeeper and UI copy (Inter)." },
+      "label": { "displayName": "Mono Label", "purpose": "Code & logs strictly on /log-platform (JetBrains Mono)." }
+    },
+    "shadows": [
+      {
+        "name": "hero-float",
+        "value": "0 24px 48px -16px rgba(15, 23, 42, 0.18)",
+        "purpose": "Elevated floating assistant UI window over the Three.js GLSL mesh."
+      }
+    ],
+    "motion": [
+      {
+        "name": "glsl-wave",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Flowing vertex-displaced sapphire mesh and smooth UI tab transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Sapphire Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary waitlist and action button.",
+      "html": "<button class=\"ds-btn-primary\">Erken Erişim İstiyorum</button>",
+      "css": ".ds-btn-primary { background: #2563EB; color: #FFFFFF; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.15s; } .ds-btn-primary:hover { background: #1D4ED8; }"
+    },
+    {
+      "name": "Crisp Input",
+      "kind": "input",
+      "refersTo": "input-default",
+      "description": "Light surface email input.",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"E-posta adresiniz\" />",
+      "css": ".ds-input { background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; font-size: 14px; width: 260px; } .ds-input::placeholder { color: #64748B; } .ds-input:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }"
+    },
+    {
+      "name": "Assistant Window Tab",
+      "kind": "custom",
+      "description": "Interactive task tab inside the hero product preview.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">WhatsApp</button><button class=\"ds-tab\">Randevu</button></div>",
+      "css": ".ds-tabs { display: inline-flex; gap: 6px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 4px; } .ds-tab { background: transparent; border: none; border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; color: #475569; cursor: pointer; } .ds-tab-active { background: #FFFFFF; color: #2563EB; box-shadow: 0 1px 2px rgba(15,23,42,0.06); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sapphire Commerce",
+    "overview": "Lognory pairs the effortless clarity of modern commerce platforms (Stripe, Square, Shopify) with an engineering-grade companion log engine. Crisp pure white (#FFFFFF) and cool slate (#F8FAFC) surfaces keep the small-business storefront airy and unmistakably modern, anchored by vibrant sapphire blue (#2563EB) primary actions and a silky Three.js GLSL flowing light-wave canvas behind a realistic product preview.",
+    "keyCharacteristics": [
+      "Pure white (#FFFFFF) and cool slate (#F8FAFC) alternating sections divided by razor-crisp 1px #E2E8F0 hairlines.",
+      "Vibrant sapphire blue (#2563EB) reserved for primary CTAs, active tabs, and product highlights.",
+      "Silky Three.js GLSL flowing sapphire/sky light mesh (StripeMeshCanvas) framing an interactive floating white UI window in the hero.",
+      "Full shadcn/ui component coverage (Select, Tabs, Accordion, Card, Input, Label, Textarea, Badge, Sheet, Button)."
+    ],
+    "rules": [
+      {
+        "name": "The Clear Commerce Surface Rule",
+        "body": "Keep light storefront surfaces crisp white and cool slate (#FFFFFF / #F8FAFC) with 1px #E2E8F0 borders; reserve midnight navy (#0B1221) strictly for high-focus conversion blocks and developer code/log surfaces.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep all interactive controls built on shadcn/ui primitives.",
+      "Do keep the main page free of developer jargon and mark example flows clearly.",
+      "Do preserve generous whitespace and crisp 1px #E2E8F0 dividers."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers above headings or decorative 01 / 02 prefixes.",
+      "Don't use muddy warm/beige backgrounds or native unstyled select popovers.",
+      "Don't fabricate customer counts, testimonials, or unverified claims."
+    ]
+  }
+}

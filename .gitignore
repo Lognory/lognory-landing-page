@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local env & runtime data
+.env
+.env*.local
+data/waitlist.json
+
+# Impeccable runtime artifacts
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
+
+# Misc
+.DS_Store
+*.log
