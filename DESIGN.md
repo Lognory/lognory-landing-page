@@ -1,28 +1,26 @@
 ---
 name: Lognory
-description: Sapphire Commerce design system — crisp pure white, slate-50, vibrant sapphire blue, and midnight navy visual language built to Stripe / Square / Shopify craft standards.
+description: Obsidian Sapphire design system — Linear/Vercel-inspired dark engineering observability UI for Python and C# (.NET) log monitoring and structured storage.
 colors:
   sapphire-blue: "#2563EB"
-  sapphire-blue-hover: "#1D4ED8"
-  sapphire-blue-soft: "#EFF6FF"
-  sky-accent: "#38BDF8"
-  pure-white: "#FFFFFF"
-  slate-subtle: "#F8FAFC"
-  slate-muted: "#F1F5F9"
-  midnight-navy: "#0B1221"
-  midnight-elevated: "#111C33"
-  ink-primary: "#0F172A"
-  ink-secondary: "#475569"
+  sapphire-bright: "#3B82F6"
+  sapphire-hover: "#1D4ED8"
+  obsidian-base: "#090C10"
+  obsidian-elevated: "#0E1319"
+  obsidian-panel: "#11161D"
+  obsidian-input: "#0D1117"
+  ink-primary: "#F8FAFC"
+  ink-secondary: "#94A3B8"
   ink-muted: "#64748B"
-  rule-subtle: "#E2E8F0"
-  rule-strong: "#CBD5E1"
-  rule-navy: "#1E293B"
-  emerald-text: "#047857"
-  emerald-soft: "#ECFDF5"
+  rule-subtle: "#1E2733"
+  rule-strong: "#2A3646"
+  log-info: "#10B981"
+  log-warn: "#F59E0B"
+  log-error: "#F43F5E"
 typography:
   display:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "3.75rem"
+    fontSize: "3.45rem"
     fontWeight: 800
     lineHeight: 1.06
     letterSpacing: "-0.03em"
@@ -66,18 +64,13 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.sapphire-blue}"
-    textColor: "{colors.pure-white}"
+    textColor: "{colors.ink-primary}"
     rounded: "{rounded.md}"
     padding: "12px 24px"
   button-primary-hover:
-    backgroundColor: "{colors.sapphire-blue-hover}"
-  button-dark:
-    backgroundColor: "{colors.ink-primary}"
-    textColor: "{colors.pure-white}"
-    rounded: "{rounded.md}"
-    padding: "12px 24px"
-  input-default:
-    backgroundColor: "{colors.pure-white}"
+    backgroundColor: "{colors.sapphire-hover}"
+  input-dark:
+    backgroundColor: "{colors.obsidian-input}"
     textColor: "{colors.ink-primary}"
     rounded: "{rounded.md}"
     padding: "10px 14px"
@@ -87,80 +80,78 @@ components:
 
 ## Overview
 
-**Creative North Star: "Sapphire Commerce"**
+**Creative North Star: "Obsidian Sapphire"**
 
-Lognory pairs the effortless clarity of modern commerce platforms (Stripe, Square, Shopify) with an engineering-grade companion log engine. Crisp pure white (`#FFFFFF`) and cool slate (`#F8FAFC`) surfaces keep the small-business storefront airy and unmistakably modern, anchored by vibrant sapphire blue (`#2563EB`) primary actions and a silky Three.js GLSL flowing light-wave canvas behind a realistic product preview. Deep midnight navy (`#0B1221` / `#111C33`) grounds the closing waitlist conversion block and the companion developer log platform (`/[locale]/log-platform`).
+Lognory is an engineering-grade dark observability design system built strictly for Python and C# (.NET) log monitoring and structured storage. Inspired by Linear and Vercel dark surfaces, it pairs deep carbon-slate grounds (`#090C10`) and elevated monitor panels (`#11161D`) with crisp `1px` borders (`#1E2733`), high-contrast white typography (`#F8FAFC`), electric sapphire primary controls (`#2563EB` / `#3B82F6`), and semantic severity tokens (`#10B981` INFO, `#F59E0B` WARN, `#F43F5E` ERROR).
 
 **Key Characteristics:**
-- Pure white (`#FFFFFF`) and cool slate (`#F8FAFC`) alternating sections divided by razor-crisp `1px` `#E2E8F0` hairlines.
-- Vibrant sapphire blue (`#2563EB`) reserved for primary CTAs, active tabs, and product highlights.
-- Silky Three.js GLSL flowing sapphire/sky light mesh (`StripeMeshCanvas`) framing an interactive floating white UI window in the hero.
-- Full shadcn/ui component coverage (`Select`, `Tabs`, `Accordion`, `Card`, `Input`, `Label`, `Textarea`, `Badge`, `Sheet`, `Button`).
+- Deep carbon-slate dark canvas (`#090C10`) layered with a subtle Three.js GLSL sapphire light-ribbon background behind the hero live monitor.
+- Crisp `1px` structural hairline borders (`#1E2733` / `#2A3646`) separating toolbars, histogram strips, and structured log rows.
+- Semantic log severity badges (`INFO`, `WARN`, `ERROR`) strictly reserved for operational telemetry.
+- Full `shadcn/ui` interactive primitives (`Tabs`, `Accordion`, `Card`, `Input`, `Badge`, `Sheet`, `Button`).
 
 ## Colors
 
 ### Primary
-- **Sapphire Blue** (`#2563EB`): Primary CTA buttons, brand accent block, active hero tabs, numbered step circles, and link accents.
-- **Sapphire Blue Hover** (`#1D4ED8`): Hover state for primary buttons and active text links inside `#EFF6FF` chips.
+- **Sapphire Blue** (`#2563EB`) & **Sapphire Bright** (`#3B82F6`): Primary SDK CTAs, active filter buttons, brand accent, and focus rings.
+- **Sapphire Hover** (`#1D4ED8`): Hover state for primary buttons.
 
-### Secondary
-- **Sky Accent** (`#38BDF8`): Bright telemetry and highlight accents inside midnight-navy dark surfaces (`#0B1221`).
-- **Emerald Text / Soft** (`#047857` / `#ECFDF5`): Confirmed appointment/order outcomes and success alerts.
+### Semantic Telemetry
+- **Log Info** (`#10B981`): `LIVE` streaming status and `INFO` log badges/bars.
+- **Log Warn** (`#F59E0B`): `WARN` log badges and histogram bars.
+- **Log Error** (`#F43F5E`): `ERROR` log badges and histogram bars.
 
 ### Neutral
-- **Pure White** (`#FFFFFF`): Hero canvas, sticky translucent header, elevated cards, and FAQ/How-It-Works sections.
-- **Slate Subtle** (`#F8FAFC`) & **Slate Muted** (`#F1F5F9`): Alternating section bands, tab bar tracks, and chat bubbles.
-- **Midnight Navy** (`#0B1221`) & **Midnight Elevated** (`#111C33`): Closing waitlist container, structured log vault, and SDK code panel.
-- **Ink Primary** (`#0F172A`), **Ink Secondary** (`#475569`), **Ink Muted** (`#64748B`): High-contrast slate typography.
-- **Rule Subtle** (`#E2E8F0`) & **Rule Strong** (`#CBD5E1`): Clean hairline borders.
+- **Obsidian Base** (`#090C10`), **Obsidian Elevated** (`#0E1319`), **Obsidian Panel** (`#11161D`), **Obsidian Input** (`#0D1117`).
+- **Ink Primary** (`#F8FAFC`), **Ink Secondary** (`#94A3B8`), **Ink Muted** (`#64748B`).
+- **Rule Subtle** (`#1E2733`) & **Rule Strong** (`#2A3646`).
 
 ### Named Rules
-**The Clear Commerce Surface Rule.** Keep light storefront surfaces crisp white and cool slate (`#FFFFFF` / `#F8FAFC`) with `1px` `#E2E8F0` borders; reserve midnight navy (`#0B1221`) strictly for high-focus conversion blocks and developer code/log surfaces.
+**The Telemetry Color Discipline Rule.** Emerald, amber, and rose appear strictly inside live log severity badges, status indicators, and volume bars—never as generic card gradients or decorative badges.
 
 ## Typography
 
 **Display Font:** Manrope (`600`, `700`, `800`)
 **Body Font:** Inter (`400`, `500`, `600`)
-**Mono Font (Companion Page Only):** JetBrains Mono (`tabular-nums`)
-
-**Character:** Tightly tracked geometric-humanist display headings paired with ultra-legible neutral UI body text.
+**Mono Font:** JetBrains Mono (`tabular-nums`, strictly for log rows, query filters, timestamps, and Python/C# SDK snippets)
 
 ### Hierarchy
-- **Display** (`800`, `clamp(2.3rem, 4.1vw, 3.75rem)`, `1.06`, `-0.03em`): Hero headline, bare with zero kicker above.
-- **Headline** (`700`, `1.875rem–2.25rem`, `1.1`, `-0.025em`): Section headings.
-- **Title** (`700`, `1.125rem`, `1.3`): Card titles, step titles, and sector names.
-- **Body** (`400`, `1rem`, `1.6`): Descriptions, dialogue steps, and FAQ answers.
+- **Display** (`800`, `clamp(2.25rem, 3.8vw, 3.45rem)`, `1.06`, `-0.03em`): Hero headline, bare with zero eyebrow kicker.
+- **Headline** (`700`, `1.875rem–2.25rem`, `1.1`, `-0.025em`): Section titles.
+- **Body** (`400`, `1rem`, `1.6`): Section explanations and technical answers.
+- **Label / Mono** (`500`, `0.75rem`, `tabular-nums`): Log timestamps, severity pills, search syntax, and code snippets.
 
 ## Layout
 
-Sticky `64px` translucent white navbar (`bg-white/90 backdrop-blur-md`) over a centered `max-w-7xl` layout (`12-column` grid). All anchor sections use `scroll-mt-16`.
+Sticky translucent dark navbar (`bg-[#090C10]/85 backdrop-blur-md border-b border-[#1E2733]`) above a `max-w-7xl` 12-column grid. Sections alternate gently between `#090C10`, `#0B0F14`, and `#0E1319` divided by crisp `1px` `#1E2733` borders.
 
 ## Elevation & Depth
 
-Cards use ultra-light hairline borders (`1px solid #E2E8F0`) and subtle `shadow-[0_1px_2px_rgba(15,23,42,0.03)]` at rest; the floating hero product UI over the Three.js mesh uses a clean diffused elevation shadow (`0 24px 48px -16px rgba(15,23,42,0.18)`).
+Surfaces rely on subtle background luminance steps (`#090C10` → `#0E1319` → `#11161D`) and crisp `1px` borders; the hero Live Log Monitor window adds a deep dark anchor shadow (`0 28px 60px -15px rgba(0, 0, 0, 0.75)`) over the subtle GLSL wave.
 
 ## Shapes
 
-Modern `8px` (`rounded-lg`) for inputs, buttons, and inner tabs; `16px–24px` (`rounded-2xl` / `rounded-3xl`) for cards, mesh containers, and closing navy frames; `9999px` for status badges.
+Crisp `8px` (`rounded-lg`) for inputs, buttons, and filter pills; `16px–24px` (`rounded-2xl` / `rounded-3xl`) for monitor windows and feature cards; `9999px` for status pills.
 
 ## Components
 
-### Buttons
-- **Primary:** `#2563EB` fill, `#FFFFFF` text, `8px` radius, `12px 24px` padding, `#1D4ED8` hover.
-- **Outline:** `#FFFFFF` fill, `1px solid #CBD5E1`, `#0F172A` text, `#F8FAFC` hover.
+### Buttons & Inputs
+- **Primary (`primary`):** `#2563EB` fill, `#FFFFFF` text, `8px` radius, `#1D4ED8` hover.
+- **Input / SelectTrigger:** `#0D1117` fill, `1px solid #263140`, `#F8FAFC` text, `#64748B` placeholder, `#3B82F6` focus outline.
 
-### Inputs & Select
-- **Input / SelectTrigger:** `#FFFFFF` fill, `1px solid #CBD5E1`, `8px` radius, `#0F172A` text, `#64748B` placeholder, `#2563EB` focus ring.
-- **SelectItem:** `#EFF6FF` focus/checked fill with `#1D4ED8` text and `#2563EB` check icon.
+### Live Log Monitor
+- **Toolbar:** Interactive `LIVE` toggle pill, monospace query search input, severity filter buttons (`Tümü`, `INFO`, `WARN`, `ERROR`).
+- **Histogram:** 34-bar semantic severity timeline that dims non-selected levels during filtering.
+- **Log Rows:** Expandable monospace rows revealing formatted JSON payloads.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep all interactive controls built on shadcn/ui primitives.
-- **Do** keep the main page free of developer jargon and mark example flows clearly.
-- **Do** preserve generous whitespace and crisp `1px` `#E2E8F0` dividers.
+- **Do** keep copy strictly focused on Python and C# log monitoring and storage.
+- **Do** label sample streams clearly (`Örnek Akış`, `Sample Stream`, `Beispiel-Stream`).
+- **Do** preserve `tabular-nums` alignment across timestamps and log attributes.
 
 ### Don't:
-- **Don't** add eyebrow kickers above headings or decorative `01 / 02` prefixes.
-- **Don't** use muddy warm/beige backgrounds or native unstyled `<select>` popovers.
-- **Don't** fabricate customer counts, testimonials, or unverified claims.
+- **Don't** add eyebrow kickers above headings or purple/pink AI neon glows.
+- **Don't** mix small-business or AI-agent copy into the log monitor storefront.
+- **Don't** fabricate throughput numbers or customer logos.

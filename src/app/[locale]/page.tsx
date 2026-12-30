@@ -1,12 +1,10 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/site-header";
 import { HeroSection } from "@/components/hero-section";
-import { DailyFlowSection } from "@/components/daily-flow-section";
-import { HowItWorksSection } from "@/components/how-it-works-section";
-import { SectorsSection } from "@/components/sectors-section";
+import { SdkSection } from "@/components/sdk-section";
+import { FeaturesSection } from "@/components/features-section";
+import { PipelineSection } from "@/components/pipeline-section";
 import { FaqSection } from "@/components/faq-section";
-import { WaitlistSection } from "@/components/waitlist-section";
-import { DeveloperBridge } from "@/components/developer-bridge";
 import { SiteFooter } from "@/components/site-footer";
 
 export default async function HomePage({
@@ -33,8 +31,8 @@ export default async function HomePage({
       {
         "@type": "SoftwareApplication",
         name: "Lognory",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web, Linux, Windows, macOS",
         inLanguage: ["tr", "en", "de"],
         url: `${siteUrl}/${locale}`,
         description: t("description")
@@ -51,12 +49,10 @@ export default async function HomePage({
       <SiteHeader />
       <main id="main-content">
         <HeroSection />
-        <DailyFlowSection />
-        <HowItWorksSection />
-        <SectorsSection />
+        <SdkSection />
+        <FeaturesSection />
+        <PipelineSection />
         <FaqSection />
-        <WaitlistSection />
-        <DeveloperBridge />
       </main>
       <SiteFooter />
     </>

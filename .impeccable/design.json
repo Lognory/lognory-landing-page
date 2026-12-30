@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T01:05:00+03:00",
+  "generatedAt": "2026-12-30T04:45:00+03:00",
   "title": "Design System: Lognory",
   "extensions": {
     "colorMeta": {
@@ -8,40 +8,34 @@
         "role": "primary",
         "displayName": "Sapphire Blue",
         "canonical": "#2563EB",
-        "tonalRamp": ["#172554", "#1E3A8A", "#1E40AF", "#1D4ED8", "#2563EB", "#3B82F6", "#60A5FA", "#BFDBFE", "#EFF6FF"]
+        "tonalRamp": ["#0B1736", "#172554", "#1E3A8A", "#1D4ED8", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#DBEAFE"]
       },
-      "midnight-navy": {
+      "obsidian-base": {
         "role": "neutral",
-        "displayName": "Midnight Navy",
-        "canonical": "#0B1221",
-        "tonalRamp": ["#060B14", "#080E1A", "#0B1221", "#0F172A", "#111C33", "#1E293B", "#334155", "#64748B", "#CBD5E1"]
-      },
-      "slate-subtle": {
-        "role": "neutral",
-        "displayName": "Slate Subtle",
-        "canonical": "#F8FAFC",
-        "tonalRamp": ["#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0", "#F1F5F9", "#FFFFFF"]
+        "displayName": "Obsidian Base",
+        "canonical": "#090C10",
+        "tonalRamp": ["#050709", "#090C10", "#0D1117", "#0E1319", "#11161D", "#161D27", "#1E2733", "#2A3646", "#94A3B8"]
       }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Hero headline (Manrope 800)." },
       "headline": { "displayName": "Headline", "purpose": "Section headings (Manrope 700)." },
-      "title": { "displayName": "Title", "purpose": "Card and step headings." },
-      "body": { "displayName": "Body", "purpose": "Plain shopkeeper and UI copy (Inter)." },
-      "label": { "displayName": "Mono Label", "purpose": "Code & logs strictly on /log-platform (JetBrains Mono)." }
+      "title": { "displayName": "Title", "purpose": "Feature card and pipeline titles." },
+      "body": { "displayName": "Body", "purpose": "Developer descriptions (Inter)." },
+      "label": { "displayName": "Mono Label", "purpose": "Log rows, filters, and Python/C# SDK snippets (JetBrains Mono)." }
     },
     "shadows": [
       {
-        "name": "hero-float",
-        "value": "0 24px 48px -16px rgba(15, 23, 42, 0.18)",
-        "purpose": "Elevated floating assistant UI window over the Three.js GLSL mesh."
+        "name": "monitor-elevation",
+        "value": "0 28px 60px -15px rgba(0, 0, 0, 0.75)",
+        "purpose": "Floating Live Log Monitor window above the dark sapphire GLSL wave."
       }
     ],
     "motion": [
       {
-        "name": "glsl-wave",
+        "name": "glsl-ribbon",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Flowing vertex-displaced sapphire mesh and smooth UI tab transitions."
+        "purpose": "Subtle flowing sapphire wave shader and histogram filter transitions."
       }
     ],
     "breakpoints": [
@@ -55,51 +49,51 @@
       "name": "Primary Sapphire Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary waitlist and action button.",
-      "html": "<button class=\"ds-btn-primary\">Erken Erişim İstiyorum</button>",
+      "description": "Primary developer SDK CTA.",
+      "html": "<button class=\"ds-btn-primary\">SDK ile Başla</button>",
       "css": ".ds-btn-primary { background: #2563EB; color: #FFFFFF; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.15s; } .ds-btn-primary:hover { background: #1D4ED8; }"
     },
     {
-      "name": "Crisp Input",
+      "name": "Obsidian Input",
       "kind": "input",
-      "refersTo": "input-default",
-      "description": "Light surface email input.",
-      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"E-posta adresiniz\" />",
-      "css": ".ds-input { background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; font-size: 14px; width: 260px; } .ds-input::placeholder { color: #64748B; } .ds-input:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }"
+      "refersTo": "input-dark",
+      "description": "Dark developer search input.",
+      "html": "<input class=\"ds-input-dark\" type=\"text\" placeholder=\"level:error OR service:billing-api\" />",
+      "css": ".ds-input-dark { background: #0D1117; color: #F8FAFC; border: 1px solid #263140; border-radius: 8px; padding: 10px 14px; font-size: 14px; width: 260px; } .ds-input-dark::placeholder { color: #64748B; } .ds-input-dark:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }"
     },
     {
-      "name": "Assistant Window Tab",
-      "kind": "custom",
-      "description": "Interactive task tab inside the hero product preview.",
-      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">WhatsApp</button><button class=\"ds-tab\">Randevu</button></div>",
-      "css": ".ds-tabs { display: inline-flex; gap: 6px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 4px; } .ds-tab { background: transparent; border: none; border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; color: #475569; cursor: pointer; } .ds-tab-active { background: #FFFFFF; color: #2563EB; box-shadow: 0 1px 2px rgba(15,23,42,0.06); }"
+      "name": "Log Severity Badge",
+      "kind": "chip",
+      "description": "Semantic severity pill inside Live Log Monitor rows.",
+      "html": "<div style=\"display:flex;gap:8px;\"><span class=\"ds-badge-info\">INFO</span><span class=\"ds-badge-warn\">WARN</span><span class=\"ds-badge-error\">ERROR</span></div>",
+      "css": ".ds-badge-info { border: 1px solid rgba(16,185,129,0.35); background: rgba(16,185,129,0.15); color: #34D399; border-radius: 4px; padding: 2px 6px; font-family: monospace; font-size: 11px; } .ds-badge-warn { border: 1px solid rgba(245,158,11,0.35); background: rgba(245,158,11,0.15); color: #FBBF24; border-radius: 4px; padding: 2px 6px; font-family: monospace; font-size: 11px; } .ds-badge-error { border: 1px solid rgba(244,63,94,0.35); background: rgba(244,63,94,0.15); color: #FB7185; border-radius: 4px; padding: 2px 6px; font-family: monospace; font-size: 11px; }"
     }
   ],
   "narrative": {
-    "northStar": "Sapphire Commerce",
-    "overview": "Lognory pairs the effortless clarity of modern commerce platforms (Stripe, Square, Shopify) with an engineering-grade companion log engine. Crisp pure white (#FFFFFF) and cool slate (#F8FAFC) surfaces keep the small-business storefront airy and unmistakably modern, anchored by vibrant sapphire blue (#2563EB) primary actions and a silky Three.js GLSL flowing light-wave canvas behind a realistic product preview.",
+    "northStar": "Obsidian Sapphire",
+    "overview": "Lognory is an engineering-grade dark observability design system built strictly for Python and C# (.NET) log monitoring and structured storage. Inspired by Linear and Vercel dark surfaces, it pairs deep carbon-slate grounds (#090C10) and elevated monitor panels (#11161D) with crisp 1px borders (#1E2733), high-contrast white typography (#F8FAFC), electric sapphire primary controls (#2563EB / #3B82F6), and semantic severity tokens (#10B981 INFO, #F59E0B WARN, #F43F5E ERROR).",
     "keyCharacteristics": [
-      "Pure white (#FFFFFF) and cool slate (#F8FAFC) alternating sections divided by razor-crisp 1px #E2E8F0 hairlines.",
-      "Vibrant sapphire blue (#2563EB) reserved for primary CTAs, active tabs, and product highlights.",
-      "Silky Three.js GLSL flowing sapphire/sky light mesh (StripeMeshCanvas) framing an interactive floating white UI window in the hero.",
-      "Full shadcn/ui component coverage (Select, Tabs, Accordion, Card, Input, Label, Textarea, Badge, Sheet, Button)."
+      "Deep carbon-slate dark canvas (#090C10) layered with a subtle Three.js GLSL sapphire light-ribbon background behind the hero live monitor.",
+      "Crisp 1px structural hairline borders (#1E2733 / #2A3646) separating toolbars, histogram strips, and structured log rows.",
+      "Semantic log severity badges (INFO, WARN, ERROR) strictly reserved for operational telemetry.",
+      "Full shadcn/ui interactive primitives (Tabs, Accordion, Card, Input, Badge, Sheet, Button)."
     ],
     "rules": [
       {
-        "name": "The Clear Commerce Surface Rule",
-        "body": "Keep light storefront surfaces crisp white and cool slate (#FFFFFF / #F8FAFC) with 1px #E2E8F0 borders; reserve midnight navy (#0B1221) strictly for high-focus conversion blocks and developer code/log surfaces.",
+        "name": "The Telemetry Color Discipline Rule",
+        "body": "Emerald, amber, and rose appear strictly inside live log severity badges, status indicators, and volume bars—never as generic card gradients or decorative badges.",
         "section": "colors"
       }
     ],
     "dos": [
-      "Do keep all interactive controls built on shadcn/ui primitives.",
-      "Do keep the main page free of developer jargon and mark example flows clearly.",
-      "Do preserve generous whitespace and crisp 1px #E2E8F0 dividers."
+      "Do keep copy strictly focused on Python and C# log monitoring and storage.",
+      "Do label sample streams clearly (Örnek Akış, Sample Stream, Beispiel-Stream).",
+      "Do preserve tabular-nums alignment across timestamps and log attributes."
     ],
     "donts": [
-      "Don't add eyebrow kickers above headings or decorative 01 / 02 prefixes.",
-      "Don't use muddy warm/beige backgrounds or native unstyled select popovers.",
-      "Don't fabricate customer counts, testimonials, or unverified claims."
+      "Don't add eyebrow kickers above headings or purple/pink AI neon glows.",
+      "Don't mix small-business or AI-agent copy into the log monitor storefront.",
+      "Don't fabricate throughput numbers or customer logos."
     ]
   }
 }

@@ -1,367 +1,177 @@
 {
   "meta": {
-    "title": "Lognory — Küçük Esnaf İçin Yapay Zeka İşletme Asistanı",
-    "description": "WhatsApp müşteri yanıtları, randevu düzeni, günlük kasa özeti ve stok takibi tek yardımcıdan yürür. Teknik bilgi gerektirmeden küçük işletmeniz için çalışır.",
-    "keywords": "esnaf yapay zeka, küçük işletme asistanı, whatsapp müşteri yanıtı, randevu takibi, stok hatırlatma, günlük kasa özeti",
-    "ogTitle": "Lognory — Dükkandaki tüm rutin işler, siz işinize bakarken hallolsun.",
-    "ogDescription": "Küçük işletmeler için WhatsApp, randevu, stok ve günlük kasa işlerini üstlenen anlaşılır yapay zeka yardımcısı."
+    "title": "Lognory — Python ve C# İçin Yüksek Hızlı Log Monitörü",
+    "description": "Python ve C# (.NET) uygulamalarınız için yapılandırılmış log toplama, canlı akış izleme, trace kimliği korelasyonu ve kalıcı log depolama platformu.",
+    "keywords": "log monitörü, python loglama, c# .net loglama, yapılandırılmış log depolama, canlı log izleme, trace_id arama",
+    "ogTitle": "Lognory — Python ve C# loglarınızı anında izleyin, saniyeler içinde bulun.",
+    "ogDescription": "Ağır altyapı yükü olmadan yüksek hızlı yapısal log toplama, canlı akış izleme ve anlık trace arama."
   },
   "nav": {
-    "whatItDoes": "Neler Yapar?",
-    "howItWorks": "Nasıl Çalışır?",
-    "sectors": "Sektörler",
-    "logPlatform": "Log Platformu",
-    "joinWaitlist": "Sıraya Gir",
-    "backToAgents": "Esnaf AI Platformu",
+    "liveMonitor": "Canlı İzleme",
+    "sdk": "Python & C# SDK",
+    "features": "Özellikler",
+    "getStarted": "Hemen Başla",
     "menuLabel": "Menüyü aç"
   },
   "hero": {
-    "headline": "Dükkandaki tüm rutin işler,\nsiz işinize bakarken hallolsun.",
-    "subtitle": "WhatsApp mesajları, randevular, günlük kasa ve stok takibi tek yardımcıdan yürür. Teknik bilgi gerektirmez.",
-    "emailPlaceholder": "E-posta adresiniz",
-    "businessTypeLabel": "İşletme türünüz",
-    "businessTypes": {
-      "cafe": "Kafe / Fırın",
-      "salon": "Kuaför / Berber",
-      "repair": "Oto Tamir / Servis",
-      "retail": "Butik / Mağaza",
-      "clinic": "Klinik / Hizmet",
-      "other": "Diğer İşletme"
-    },
-    "submitCta": "Erken Erişim İstiyorum",
-    "submitting": "Kaydediliyor...",
-    "honestNote": "Erken erişim sırasına katılın; ilk işletme grupları açıldığında size doğrudan haber verelim.",
-    "previewBadge": "Örnek Akış",
-    "assistantTitle": "Lognory Dükkan Yardımcısı",
-    "ui": {
-      "customerQuestion": "Saat kaçta açıksınız, bugün serpme kahvaltı var mı?",
-      "assistantReply": "Bugün 08:00 - 21:00 arası açığız. Serpme kahvaltımız taze olarak hazır, sizin için masa ayırtayım mı?",
-      "whatsappStatus": "Yanıtlandı · Müşteri bekliyor",
-      "slotTime": "15:00",
-      "slotClient": "Ahmet Yılmaz",
-      "slotStatus": "İptal sonrası dolduruldu",
-      "slotNote": "Bekleme listesinden 4 dakikada onay alındı ve takvime işlendi.",
-      "receiptsLabel": "Kesilen Fiş",
-      "receiptsValue": "42 adet",
-      "topProductLabel": "En Çok Sorulan",
-      "topProductValue": "Filtre Kahve",
-      "summaryNote": "Akşam kapanış özeti sahibinin telefonuna gönderildi.",
-      "stockItem": "Çekirdek Kahve · 12 kg",
-      "stockSupplier": "Anadolu Kavurma (Kayıtlı Tedarikçi)",
-      "stockStatus": "3 günlük stok sınırının altında",
-      "approveBtn": "Siparişi Onayla",
-      "approvedBtn": "Onaylandı ve İletildi"
-    },
-    "cards": {
-      "whatsapp": {
-        "title": "WhatsApp",
-        "status": "3 müşteri yanıtlandı",
-        "preview": "Müşteri: \"Saat kaçta açıksınız, serpme kahvaltı var mı?\" → Lognory: \"Bugün 08:00 - 21:00 arası açığız. Kahvaltı servisimiz devam ediyor, yer ayırtayım mı?\""
+    "headline": "Python ve C# loglarınızı anında izleyin, saniyeler içinde bulun.",
+    "subtitle": "Ağır altyapı yükü olmadan yüksek hızlı yapısal log toplama, canlı akış izleme ve anlık trace arama.",
+    "ctaPrimary": "SDK ile Başla",
+    "ctaSecondary": "Özellikleri İncele",
+    "runtimesLine": "Python 3.11+ · C# .NET 8+ · TR / EN / DE",
+    "monitor": {
+      "liveBadge": "LIVE",
+      "pausedBadge": "DURAKLATILDI",
+      "sampleLabel": "Örnek Akış",
+      "searchPlaceholder": "level:error OR service:billing-api",
+      "filters": {
+        "all": "Tümü",
+        "info": "INFO",
+        "warn": "WARN",
+        "error": "ERROR"
       },
-      "appointment": {
-        "title": "Randevu",
-        "status": "15:00 saati doldu",
-        "preview": "Saat 15:00 iptali oluşunca bekleme listesindeki Ahmet Bey'e mesaj atıldı ve randevu 4 dakikada yeniden dolduruldu."
-      },
-      "register": {
-        "title": "Kasa",
-        "status": "Günlük özet hazır",
-        "preview": "Akşam kapanış özeti telefonunuza gönderildi: 42 fiş kesildi, en çok giden ürün filtre kahve oldu, yarın için notlar hazır."
-      },
-      "stock": {
-        "title": "Stok",
-        "status": "Kahve siparişi taslağı",
-        "preview": "Çekirdek kahve 3 günlük seviyenin altına düştü. Her zamanki tedarikçiniz için 12 kg sipariş taslağı onayınıza sunuldu."
-      }
+      "empty": "Arama veya seviye filtresiyle eşleşen örnek log bulunamadı.",
+      "entries": [
+        {
+          "id": "log-1",
+          "timestamp": "18:58:04.112",
+          "level": "INFO",
+          "runtime": "Python",
+          "message": "billing.invoice.created 12ms",
+          "service": "billing-api",
+          "traceId": "tr_41d8a2c",
+          "payload": "{\n  \"service\": \"billing-api\",\n  \"runtime\": \"python-3.12\",\n  \"trace_id\": \"tr_41d8a2c\",\n  \"duration_ms\": 12,\n  \"status\": \"committed\"\n}"
+        },
+        {
+          "id": "log-2",
+          "timestamp": "18:58:06.405",
+          "level": "WARN",
+          "runtime": "C# .NET",
+          "message": "pos.gateway.retry attempt=2",
+          "service": "pos-worker",
+          "traceId": "tr_82b1f09",
+          "payload": "{\n  \"service\": \"pos-worker\",\n  \"runtime\": \"dotnet-8.0\",\n  \"trace_id\": \"tr_82b1f09\",\n  \"attempt\": 2,\n  \"endpoint\": \"gateway-eu-1\"\n}"
+        },
+        {
+          "id": "log-3",
+          "timestamp": "18:58:09.018",
+          "level": "ERROR",
+          "runtime": "Python",
+          "message": "auth.token.expired status=401",
+          "service": "auth-api",
+          "traceId": "tr_9f82a1c4",
+          "payload": "{\n  \"service\": \"auth-api\",\n  \"runtime\": \"python-3.12\",\n  \"trace_id\": \"tr_9f82a1c4\",\n  \"status\": 401,\n  \"error\": \"SignatureExpired\"\n}"
+        },
+        {
+          "id": "log-4",
+          "timestamp": "18:58:11.290",
+          "level": "INFO",
+          "runtime": "C# .NET",
+          "message": "orders.worker.processed count=14",
+          "service": "orders-worker",
+          "traceId": "tr_55c0e71",
+          "payload": "{\n  \"service\": \"orders-worker\",\n  \"runtime\": \"dotnet-8.0\",\n  \"trace_id\": \"tr_55c0e71\",\n  \"batch_size\": 14,\n  \"wal_offset\": 98440\n}"
+        }
+      ]
     }
   },
-  "dailyFlow": {
-    "heading": "Gün boyu sizin yerinize ne yapar?",
-    "subcopy": "Sabah kepenk açmadan akşam eve dönene kadar tekrar eden işleri sıraya koyar, kritik kararlarda size sorar.",
-    "sampleTag": "Örnek Senaryo",
-    "periods": [
+  "sdk": {
+    "heading": "Python ve C# projelerinize dakikalar içinde bağlayın",
+    "subcopy": "Mevcut standart Python logging modülü veya .NET ILogger / Serilog boru hattınızı bozmadan yapısal olayları doğrudan Lognory'ye akıtın.",
+    "pythonTab": "Python",
+    "csharpTab": "C# .NET",
+    "installLabel": "Kurulum",
+    "copyCode": "Kodu Kopyala",
+    "copied": "Kopyalandı",
+    "specs": [
       {
-        "id": "morning",
-        "label": "Sabah Açılış",
-        "items": [
-          {
-            "title": "Gece gelen mesajları sabah hazır bulursunuz",
-            "summary": "Siz uyurken gelen fiyat, adres ve açık saat sorularını kibar bir dille yanıtlar; özel talepleri sabah özetine ayırır.",
-            "control": "İsterseniz belirli saatlerde yalnızca taslak hazırlar, onayınızla gönderir."
-          },
-          {
-            "title": "Eksik ürün listesi tezgaha gelmeden çıkar",
-            "summary": "Önceki günün satışlarına bakarak bitmek üzere olan malzemeleri listeler ve her zamanki toptancınıza sipariş taslağı oluşturur.",
-            "control": "Siz 'Onayla' demeden tek bir sipariş dahi gönderilmez."
-          }
-        ]
+        "label": "Sıfır Kilitlenme",
+        "value": "Arka planda toplu bellek tamponu ve asenkron WAL yazımı"
       },
       {
-        "id": "midday",
-        "label": "Gün İçi Müşteri",
-        "items": [
-          {
-            "title": "Müşteri bekletilmez, randevu boş kalmaz",
-            "summary": "Müşterinizle ilgilenirken gelen WhatsApp sorularını anında yanıtlar; iptal olan randevular için sıradaki müşteriye haber verir.",
-            "control": "Fiyat ve indirim sınırlarınızı siz belirlersiniz; dışına çıkılmaz."
-          },
-          {
-            "title": "Fatura ve servis fişi hazırlığı kendiliğinden akar",
-            "summary": "Tamamlanan satış veya tamir işlemlerinin bilgilerini toparlar, muhasebe için hazır fatura taslağını klasöre ekler.",
-            "control": "Yapılan her işlem düzenli bir dükkan defteri gibi sırayla kayıtlıdır."
-          }
-        ]
+        "label": "Yapılandırılmış İndeks",
+        "value": "İç içe JSON alanları üzerinde anında filtreleme"
       },
       {
-        "id": "evening",
-        "label": "Akşam Kapanış",
-        "items": [
-          {
-            "title": "Tek bakışta gün sonu kasa ve iş özeti",
-            "summary": "Gün bitiminde karmaşık tablolar yerine sade bir mesajla kaç müşteriye dönüldüğünü, hangi ürünlerin azaldığını ve günün özetini verir.",
-            "control": "İstediğiniz an 'Bugün neler yapıldı?' deyip tek tek kontrol edebilirsiniz."
-          },
-          {
-            "title": "Yarının randevuları için nazik hatırlatma",
-            "summary": "Ertesi gün randevusu olan müşterilere akşam saatinde kısa bir hatırlatma mesajı atarak unutulan randevuları azaltır.",
-            "control": "Mesaj tonu dükkanınızın kendi üslubuna göre ayarlanır."
-          }
-        ]
+        "label": "Ortak Trace İzleme",
+        "value": "Python API'den C# Worker'a uzanan tek trace_id zinciri"
+      },
+      {
+        "label": "Esnek Depolama",
+        "value": "Yönetilen bulut kasası veya kendi sunucunuzda yerel düğüm"
       }
     ]
   },
-  "howItWorks": {
-    "heading": "Teknik bilgi gerekmez, 3 adımda başlarsınız.",
-    "subcopy": "Kod, karmaşık kurulum ekranları ya da uzun eğitimler yok. Dükkanınızı anlatmanız yeterli.",
-    "steps": [
-      {
-        "stepLabel": "Birinci Adım",
-        "title": "İşletmenizi ve çalışma düzeninizi anlatın",
-        "body": "Çalışma saatlerinizi, ürün ya da hizmet listenizi ve müşteriye nasıl hitap etmek istediğinizi birkaç dakikada paylaşın."
-      },
-      {
-        "stepLabel": "İkinci Adım",
-        "title": "Hangi işlerde yardımcı olacağını seçin",
-        "body": "İster yalnızca WhatsApp yanıtı ve randevu takibiyle başlayın, isterseniz stok uyarısı ve günlük kasa özetini ekleyin."
-      },
-      {
-        "stepLabel": "Üçüncü Adım",
-        "title": "Onay sizde kalsın, her adımı izleyin",
-        "body": "Lognory yaptığı her görüşmeyi ve hazırladığı her kaydı sizin için saklar. İstediğiniz işlemi tek dokunuşla onaylarsınız."
-      }
-    ]
-  },
-  "sectors": {
-    "heading": "Her sektörün günlük derdine hazır çözüm",
-    "subcopy": "Kendi dükkan türünüzü seçin, Lognory'nin müşterilerinizle ve günlük işlerinizle nasıl ilgilendiğini örnek üzerinde görün.",
-    "sampleTag": "Örnek Dükkan Akışı",
-    "labels": {
-      "customer": "Müşteri / Durum",
-      "assistant": "Lognory'nin Yaptığı",
-      "result": "Dükkanınıza Etkisi"
-    },
+  "features": {
+    "heading": "Gürültüyü değil, kök nedeni görün",
+    "subcopy": "Düz metin log dosyalarında grep aramak yerine olayları tiplenmiş alanlarıyla izleyin.",
     "items": [
       {
-        "id": "cafe",
-        "title": "Kafe & Fırın",
-        "tagline": "Tedarik hatırlatma, özel sipariş ve günlük özet",
-        "customer": "Sabah yoğunluğunda Instagram ve WhatsApp'tan 'Bugün glutensiz tatlı çıktı mı?' ve 40 kişilik toplantı siparişi mesajları geldi.",
-        "assistant": "Menüdeki güncel ürünleri müşteriye yanıtladı, 40 kişilik toplantı siparişi için fiyat teklifi taslağını çıkarıp size onay bildirimi gönderdi.",
-        "result": "Mutfaktan çıkmadan yeni toplu siparişi yakaladınız; gün sonunda kahve ve süt stoku uyarısını telefonunuzdan gördünüz."
+        "title": "Canlı Akış (Live Tail)",
+        "body": "Üretim servislerinizden gelen satırları milisaniye düzeyinde gecikme olmadan tek ekranda takip edin.",
+        "query": "stream --service billing-api --follow"
       },
       {
-        "id": "salon",
-        "title": "Kuaför, Berber & Güzellik",
-        "tagline": "Boşalan saati doldurma ve unutulan randevu önleme",
-        "customer": "Saat 15:00 randevusu son anda iptal oldu; o sırada koltukta müşteri olduğu için telefona bakılamadı.",
-        "assistant": "Aynı gün için haber bekleyen iki müşteriye 15:00 boşluğunu nazikçe teklif etti ve ilk onaylayan kişiyi takvime ekledi.",
-        "result": "Koltuk boş kalmadı, yeni randevu ve ertesi günün hatırlatmaları sizin yerinize tamamlandı."
+        "title": "Yapısal Sorgu Dili",
+        "body": "JSON gövdesindeki kullanıcı, durum kodu veya süre alanlarına doğrudan filtre yazın.",
+        "query": "level:ERROR AND status>=500 AND duration_ms>400"
       },
       {
-        "id": "repair",
-        "title": "Oto Tamir & Teknik Servis",
-        "tagline": "Durum bilgilendirme ve hazır fatura taslağı",
-        "customer": "Müşteri 'Aracım bugün yetişir mi, tutar ne kadar oldu?' diye mesaj attı.",
-        "assistant": "Açık servis kaydındaki güncel durumu kontrol etti, onayladığınız parça tutarını ve teslim saatini müşteriye net bir dille iletti.",
-        "result": "Gün içinde telefon trafiği azaldı; teslim anında hazır fatura taslağı tek tıkla kesilmeye hazır bekledi."
+        "title": "Python & C# Çapraz İzleme",
+        "body": "Bir Python web isteğinin tetiklediği .NET kuyruk işini aynı trace_id altında bir arada inceleyin.",
+        "query": "trace_id:\"tr_9f82a1c4\" | sort timestamp asc"
       },
       {
-        "id": "retail",
-        "title": "Butik, Kırtasiye & Yerel Mağaza",
-        "tagline": "Beden/ürün sorgusu ve hızlı kargo takibi",
-        "customer": "Bir alıcı vitrindeki ceketin M bedeni olup olmadığını ve kargo süresini sordu.",
-        "assistant": "Güncel raf adedini kontrol edip 'Son 1 adet mevcut, bugün kargoya verilir' yanıtını verdi ve ürünü ayırmanız için size not düşürdü.",
-        "result": "Aynı ürün iki kişiye satılmadı; müşteri sorusu anında satışa döndü."
+        "title": "Anlık Hata Uyarıları",
+        "body": "Belirli bir hata oranı veya istisna tipi yükseldiğinde ekibinize anında bildirim gönderin.",
+        "query": "alert when count(level:ERROR) > 10 in 1m"
+      }
+    ]
+  },
+  "pipeline": {
+    "heading": "Uygulamadan kasaya üç net adım",
+    "subcopy": "Karmaşık ajan zincirleri veya ağır küme kurulumları olmadan doğrudan çalışır.",
+    "steps": [
+      {
+        "label": "Adım 1",
+        "title": "SDK veya log yönlendiriciyi ekleyin",
+        "body": "pip veya NuGet üzerinden Lognory paketini kurun ve tek bir endpoint anahtarı tanımlayın."
+      },
+      {
+        "label": "Adım 2",
+        "title": "Asenkron tamponla aktarın",
+        "body": "Uygulama iş parçacıklarınız bekletilmeden olaylar sıkıştırılmış gruplar halinde iletilir."
+      },
+      {
+        "label": "Adım 3",
+        "title": "Canlı izleyin, sorgulayın ve saklayın",
+        "body": "Gelen loglar otomatik indekslenir; canlı monitörden izlenir ve uzun dönemli kasada tutulur."
       }
     ]
   },
   "faq": {
-    "heading": "Aklınızdaki sorulara net yanıtlar",
+    "heading": "Sık sorulan teknik sorular",
     "items": [
       {
-        "q": "Müşteriye benden habersiz yanlış fiyat ya da söz verir mi?",
-        "a": "Hayır. Fiyat listesi, indirim sınırı ve teslim süresi kurallarını en başta siz belirlersiniz. Emin olmadığı ya da özel pazarlık gerektiren konularda müşteriyi size yönlendirir ve onayınızı bekler."
+        "q": "Lognory log gönderirken uygulamamı yavaşlatır mı?",
+        "a": "Hayır. Python ve C# istemcileri olayları bellek içi halka tamponda toplar ve arka plan iş parçacığında asenkron olarak gönderir; ana istek yolunuzu bloklamaz."
       },
       {
-        "q": "Bilgisayar bilgim çok az, kurulumu nasıl yapacağım?",
-        "a": "Herhangi bir kod yazmanız veya teknik ayar yapmanız gerekmez. İşletmenizin temel bilgilerini ve çalışma saatlerinizi sade adımlarla seçmeniz yeterlidir; ekibimiz de ilk kurulumda destek olur."
+        "q": "Mevcut logging veya Serilog / ILogger yapımla uyumlu mu?",
+        "a": "Evet. Python tarafında standart logging.Handler eklentisiyle, C# (.NET 8+) tarafında ise ILogger sağlayıcısı ve Serilog sink desteğiyle mevcut kodunuzu değiştirmeden çalışır."
       },
       {
-        "q": "Yapay zekanın gün içinde neler yaptığını takip edebilir miyim?",
-        "a": "Evet. Lognory tüm adımları düzenli bir dükkan defteri gibi kaydeder. Hangi müşteriye ne yazıldığını, hangi randevunun değiştiğini ve hangi sipariş taslağının açıldığını dilediğiniz an görebilirsiniz."
+        "q": "Kendi sunucumda barındırabilir miyim?",
+        "a": "Evet. Lognory hem yönetilen bulut hizmeti olarak hem de kendi Linux sunucunuzda veya kapalı ağınızda tek ikili / konteyner olarak çalışacak şekilde tasarlanmıştır."
       },
       {
-        "q": "Yabancı müşterilerle de yazışabilir mi?",
-        "a": "Evet. Türkçe yanında İngilizce ve Almanca gelen mesajları da müşterinin kendi dilinde anlayıp yanıtlayabilir; size özetini Türkçe sunar."
+        "q": "Ham metin yerine neden yapılandırılmış JSON depoluyor?",
+        "a": "Regex yazmak zorunda kalmadan status_code, trace_id, runtime veya user_id gibi alanları doğrudan indeksleyip milisaniyeler içinde sorgulayabilmeniz için."
       }
     ]
   },
-  "waitlist": {
-    "heading": "Dükkanınız için yerinizi ayırtın",
-    "subcopy": "Lognory erken erişime açıldığında ilk davet edilen işletmelerden biri olun. Kurulum aşamasında size birebir eşlik edelim.",
-    "highlights": [
-      "Teknik bilgi gerektirmeyen hazır esnaf asistanı kurulumu",
-      "WhatsApp, randevu ve günlük özet için öncelikli erişim",
-      "İşletmenizin türüne göre birebir başlangıç desteği"
-    ],
-    "emailLabel": "E-posta adresiniz",
-    "emailPlaceholder": "isletme@ornek.com",
-    "businessTypeLabel": "İşletme türünüz",
-    "noteLabel": "İsteğe bağlı not",
-    "notePlaceholder": "Dükkanınızda en çok hangi işte destek istersiniz? (örn. WhatsApp, randevu...)",
-    "submitCta": "Sıraya Gir",
-    "submitting": "Kaydediliyor...",
-    "successTitle": "Kaydınız alındı",
-    "successBody": "E-posta adresiniz erken erişim sırasına eklendi. İlk işletme davetleri açıldığında size haber vereceğiz.",
-    "duplicateTitle": "Zaten sıramızdasınız",
-    "duplicateBody": "Bu e-posta adresi erken erişim listemizde kayıtlı görünüyor. Sıranız geldiğinde sizinle iletişime geçeceğiz.",
-    "errorInvalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
-    "errorGeneric": "Kayıt sırasında bir sorun oluştu. Lütfen tekrar deneyin.",
-    "privacyNote": "E-posta adresiniz yalnızca Lognory erken erişim bilgilendirmeleri için kullanılır."
-  },
-  "devBridge": {
-    "title": "Yazılım geliştirici misiniz?",
-    "description": "Python ve C# destekli bağımsız log depolama platformumuzu ek hizmet olarak inceleyin.",
-    "cta": "Lognory Log Platformunu İncele"
-  },
-  "logPlatform": {
-    "meta": {
-      "title": "Lognory Log Platformu — Python ve C# Destekli Log Depolama Motoru",
-      "description": "Python ve C# (.NET) uygulamalarınız için yapılandırılmış log depolama platformu. Tek başına kullanın veya Lognory AI ajanlarıyla bağlayın.",
-      "keywords": "python log depolama, c# log sdk, .net loglama, yapılandırılmış log motoru, lognory"
-    },
-    "hero": {
-      "backLink": "Esnaf AI Platformuna Dön",
-      "heading": "Python ve C# uygulamalarınız için yapılandırılmış log depolama motoru.",
-      "subtitle": "Lognory Log Platformu, yazılımlarınızın ürettiği olayları yüksek hızda depolar, trace kimlikleriyle indeksler ve dilerseniz Lognory AI ajanlarıyla aynı bağlamda buluşturur.",
-      "ctaPrimary": "Geliştirici Sırasına Gir",
-      "ctaSecondary": "SDK Örneklerini Gör"
-    },
-    "pillars": [
-      {
-        "title": "Tek Başına veya Ajanlarla Birlikte",
-        "body": "Python ve C# servisleriniz için bağımsız log kasası olarak kullanabilir ya da işletme AI ajanlarının karar kayıtlarıyla eşleyebilirsiniz."
-      },
-      {
-        "title": "Yapılandırılmış JSON ve Korelasyon",
-        "body": "Ham metin yığınları yerine filtrelenebilir JSON alanları ve servisler arası ortak trace_id takibi sunar."
-      },
-      {
-        "title": "Asenkron Tamponlu Yazım",
-        "body": "Ana iş parçacığını bloklamadan arka planda toplu WAL yazımıyla yüksek hacimli trafiği güvenle karşılar."
-      }
-    ],
-    "inspector": {
-      "title": "Yapılandırılmış Log Kasası",
-      "simulationTag": "Örnek Geliştirici Akışı",
-      "searchPlaceholder": "Olay, servis veya trace_id ara...",
-      "filters": {
-        "all": "Tümü",
-        "python": "Python SDK",
-        "csharp": "C# Worker",
-        "agent": "AI Ajan Bağlantısı"
-      },
-      "empty": "Filtreyle eşleşen örnek kayıt bulunamadı.",
-      "inspectHint": "JSON detayını görmek için bir satıra tıklayın",
-      "entries": [
-        {
-          "id": "lp-1",
-          "timestamp": "18:58:04.112",
-          "level": "INFO",
-          "source": "python",
-          "sourceLabel": "Python SDK",
-          "event": "billing.invoice.persisted",
-          "summary": "18 sipariş satırı Python worker tarafından log kasasına işlendi",
-          "traceId": "tr_89f1c",
-          "payload": "{\n  \"sdk\": \"lognory-python\",\n  \"runtime\": \"python 3.12\",\n  \"records\": 18,\n  \"wal_offset\": 98421,\n  \"trace_id\": \"tr_89f1c\"\n}"
-        },
-        {
-          "id": "lp-2",
-          "timestamp": "18:58:11.405",
-          "level": "WARN",
-          "source": "csharp",
-          "sourceLabel": "C# Worker",
-          "event": "pos.gateway.retry_succeeded",
-          "summary": ".NET 8 arka plan servisi 2. denemede kasa bağlantısını yeniledi",
-          "traceId": "tr_42a0b",
-          "payload": "{\n  \"sdk\": \"Lognory.Client\",\n  \"runtime\": \".NET 8.0\",\n  \"attempt\": 2,\n  \"terminal_id\": \"POS-02\",\n  \"trace_id\": \"tr_42a0b\"\n}"
-        },
-        {
-          "id": "lp-3",
-          "timestamp": "18:58:19.890",
-          "level": "INFO",
-          "source": "agent",
-          "sourceLabel": "AI Ajan",
-          "event": "agent.whatsapp.order_confirmed",
-          "summary": "Ajan aksiyonu aynı trace_id ile uygulama loguna bağlandı",
-          "traceId": "tr_89f1c",
-          "payload": "{\n  \"agent\": \"shop-assistant\",\n  \"channel\": \"whatsapp\",\n  \"linked_service\": \"billing-api\",\n  \"trace_id\": \"tr_89f1c\"\n}"
-        }
-      ]
-    },
-    "sdk": {
-      "heading": "Python ve C# ile dakikalar içinde entegre edin",
-      "subcopy": "Hafif istemci kütüphanelerimizle yapılandırılmış olayları ve hata izlerini doğrudan Lognory kasasına gönderin.",
-      "pythonTab": "Python 3.11+",
-      "csharpTab": "C# .NET 8+",
-      "installLabel": "Kurulum",
-      "copyCode": "Kodu Kopyala",
-      "copied": "Kopyalandı",
-      "specs": [
-        {
-          "label": "Dil Desteği",
-          "value": "Resmi lognory (PyPI) ve Lognory.Client (NuGet) paketleri"
-        },
-        {
-          "label": "Şema & Sorgu",
-          "value": "Otomatik indekslenen JSON alanları ve trace_id araması"
-        },
-        {
-          "label": "Esnek Dağıtım",
-          "value": "Yönetilen bulut kasa veya kendi sunucunuzda yerel düğüm"
-        }
-      ]
-    },
-    "waitlist": {
-      "heading": "Geliştirici erken erişimine katılın",
-      "subcopy": "Python ve C# SDK önizleme anahtarları ve dökümantasyon erişimi için ekibinizle sıraya girin.",
-      "emailLabel": "Geliştirici / İş e-postası",
-      "emailPlaceholder": "dev@sirketiniz.com",
-      "stackLabel": "Kullandığınız teknoloji",
-      "stacks": {
-        "python": "Python",
-        "csharp": "C# / .NET",
-        "both": "Python + C#",
-        "operations": "AI Ajan Entegrasyonu"
-      },
-      "noteLabel": "Proje notu (isteğe bağlı)",
-      "notePlaceholder": "Günlük log hacminiz veya mevcut sisteminiz hakkında kısa bilgi...",
-      "submitCta": "SDK Erken Erişim Al",
-      "submitting": "Gönderiliyor..."
-    }
-  },
   "footer": {
-    "tagline": "Küçük işletmeler için yapay zeka asistanı ve ek Python & C# log depolama platformu.",
+    "tagline": "Python ve C# (.NET) uygulamaları için yüksek hızlı log monitörü ve yapılandırılmış log depolama platformu.",
     "copyright": "© 2026 Lognory. Tüm hakları saklıdır.",
     "languageLabel": "Dil"
   }

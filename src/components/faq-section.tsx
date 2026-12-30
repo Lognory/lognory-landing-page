@@ -21,12 +21,12 @@ export function FaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="border-b border-[#E2E8F0] bg-white px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+      className="border-t border-[#1E2733] bg-[#090C10] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-4xl">
         <h2
           id="faq-heading"
-          className="font-display text-center text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#0F172A] sm:text-4xl"
+          className="font-display text-center text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F8FAFC] sm:text-4xl"
         >
           {t("heading")}
         </h2>

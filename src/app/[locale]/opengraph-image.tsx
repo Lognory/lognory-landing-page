@@ -9,19 +9,16 @@ export const contentType = "image/png";
 
 const COPY_BY_LOCALE = {
   tr: {
-    headline: "Dükkandaki tüm rutin işler, siz işinize bakarken hallolsun.",
-    sub: "WhatsApp yanıtları, randevular, günlük kasa özeti ve stok takibi — küçük esnaf için yapay zeka yardımcısı.",
-    pills: ["WhatsApp", "Randevu", "Günlük Kasa", "Stok"]
+    headline: "Python ve C# loglarınızı anında izleyin, saniyeler içinde bulun.",
+    sub: "Ağır altyapı yükü olmadan yüksek hızlı yapısal log toplama, canlı akış izleme ve anlık trace arama."
   },
   en: {
-    headline: "Everyday shop work handled, while you focus on customers.",
-    sub: "Customer messages, bookings, daily register summaries, and stock alerts built for neighborhood businesses.",
-    pills: ["Messages", "Bookings", "Daily Register", "Stock"]
+    headline: "Monitor Python & C# logs live. Find root cause in seconds.",
+    sub: "High-speed structured log ingestion, live tail streaming, and trace-based search without infrastructure bloat."
   },
   de: {
-    headline: "Der Betriebsalltag läuft mit, während Sie für Kunden da sind.",
-    sub: "Kundennachrichten, Termine, Tagesabschluss und Bestandsinfos — entwickelt für kleine Betriebe.",
-    pills: ["Nachrichten", "Termine", "Kasse", "Bestand"]
+    headline: "Python- & C#-Logs live überwachen. Ursachen in Sekunden finden.",
+    sub: "Strukturierte Log-Erfassung, Live-Tail-Streaming und Trace-Suche für Python & .NET ohne Ballast."
   }
 } as const;
 
@@ -43,8 +40,8 @@ export default async function OpenGraphImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FFFFFF",
-          color: "#0F172A",
+          backgroundColor: "#090C10",
+          color: "#F8FAFC",
           padding: "64px",
           fontFamily: "sans-serif"
         }}
@@ -53,10 +50,11 @@ export default async function OpenGraphImage({
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <div
               style={{
-                width: "44px",
-                height: "44px",
+                width: "42px",
+                height: "42px",
                 borderRadius: "10px",
-                backgroundColor: "#0F172A",
+                backgroundColor: "#11161D",
+                border: "1px solid #2A3646",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center"
@@ -66,8 +64,8 @@ export default async function OpenGraphImage({
                 style={{
                   width: "14px",
                   height: "14px",
-                  borderRadius: "4px",
-                  backgroundColor: "#2563EB"
+                  borderRadius: "3px",
+                  backgroundColor: "#3B82F6"
                 }}
               />
             </div>
@@ -76,22 +74,23 @@ export default async function OpenGraphImage({
 
           <div
             style={{
-              padding: "10px 20px",
+              padding: "8px 18px",
               borderRadius: "999px",
-              backgroundColor: "#EFF6FF",
-              color: "#1D4ED8",
-              fontSize: "20px",
+              backgroundColor: "#11161D",
+              border: "1px solid #1E2733",
+              color: "#93C5FD",
+              fontSize: "18px",
               fontWeight: 600
             }}
           >
-            TR · EN · DE
+            Python · C# .NET
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "940px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "960px" }}>
           <div
             style={{
-              fontSize: "58px",
+              fontSize: "54px",
               fontWeight: 800,
               lineHeight: 1.08,
               letterSpacing: "-0.03em"
@@ -101,32 +100,35 @@ export default async function OpenGraphImage({
           </div>
           <div
             style={{
-              fontSize: "24px",
+              fontSize: "23px",
               lineHeight: 1.45,
-              color: "#475569"
+              color: "#94A3B8"
             }}
           >
             {copy.sub}
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: "14px" }}>
-          {copy.pills.map((pill) => (
-            <div
-              key={pill}
-              style={{
-                padding: "12px 22px",
-                borderRadius: "12px",
-                backgroundColor: "#F8FAFC",
-                border: "1px solid #E2E8F0",
-                fontSize: "20px",
-                fontWeight: 600,
-                color: "#2563EB"
-              }}
-            >
-              {pill}
-            </div>
-          ))}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "18px",
+            padding: "18px 24px",
+            borderRadius: "14px",
+            backgroundColor: "#11161D",
+            border: "1px solid #1E2733",
+            fontFamily: "monospace",
+            fontSize: "18px"
+          }}
+        >
+          <span style={{ color: "#10B981" }}>INFO</span>
+          <span style={{ color: "#94A3B8" }}>[Python]</span>
+          <span>billing.invoice.created</span>
+          <span style={{ color: "#64748B" }}>|</span>
+          <span style={{ color: "#F59E0B" }}>WARN</span>
+          <span style={{ color: "#94A3B8" }}>[C# .NET]</span>
+          <span>pos.gateway.retry</span>
         </div>
       </div>
     ),

@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
   const lastModified = new Date();
 
-  const homeAlternates = routing.locales.reduce<Record<string, string>>(
+  const languageAlternates = routing.locales.reduce<Record<string, string>>(
     (acc, locale) => {
       acc[locale] = `${siteUrl}/${locale}`;
       return acc;
@@ -20,41 +20,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {}
   );
 
-  const logPlatformAlternates = routing.locales.reduce<Record<string, string>>(
-    (acc, locale) => {
-      acc[locale] = `${siteUrl}/${locale}/log-platform`;
-      return acc;
-    },
-    {}
-  );
-
-  const homeEntries: MetadataRoute.Sitemap = routing.locales.map((locale) => ({
+  return routing.locales.map((locale) => ({
     url: `${siteUrl}/${locale}`,
     lastModified,
     changeFrequency: "weekly",
     priority: locale === routing.defaultLocale ? 1.0 : 0.9,
     alternates: {
       languages: {
-        ...homeAlternates,
+        ...languageAlternates,
         "x-default": `${siteUrl}/${routing.defaultLocale}`
       }
     }
   }));
-
-  const logPlatformEntries: MetadataRoute.Sitemap = routing.locales.map(
-    (locale) => ({
-      url: `${siteUrl}/${locale}/log-platform`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          ...logPlatformAlternates,
-          "x-default": `${siteUrl}/${routing.defaultLocale}/log-platform`
-        }
-      }
-    })
-  );
-
-  return [...homeEntries, ...logPlatformEntries];
 }

@@ -1,367 +1,177 @@
 {
   "meta": {
-    "title": "Lognory — AI Business Assistant Built for Small Shops",
-    "description": "WhatsApp replies, appointment scheduling, daily register summaries, and stock alerts handled in one calm assistant. Built for neighborhood businesses with zero tech jargon.",
-    "keywords": "small business ai assistant, shop automation, whatsapp customer replies, appointment backfilling, stock alerts, daily shop summary",
-    "ogTitle": "Lognory — Everyday shop work handled, while you focus on customers.",
-    "ogDescription": "An approachable AI assistant for cafés, salons, repair shops, and local retailers—no technical knowledge required."
+    "title": "Lognory — High-Speed Log Monitor for Python & C# (.NET)",
+    "description": "Structured log ingestion, live tail monitoring, trace correlation, and fast log storage built natively for Python and C# (.NET) applications.",
+    "keywords": "log monitor, python logging, csharp .net logging, structured log storage, live log tail, trace correlation",
+    "ogTitle": "Lognory — Monitor Python & C# logs live. Find root cause in seconds.",
+    "ogDescription": "High-speed structured log ingestion, live stream monitoring, and instant trace search without heavy infrastructure overhead."
   },
   "nav": {
-    "whatItDoes": "What It Does",
-    "howItWorks": "How It Works",
-    "sectors": "For Shops",
-    "logPlatform": "Log Platform",
-    "joinWaitlist": "Join Waitlist",
-    "backToAgents": "Small Business AI",
+    "liveMonitor": "Live Monitor",
+    "sdk": "Python & C# SDK",
+    "features": "Features",
+    "getStarted": "Get Started",
     "menuLabel": "Open menu"
   },
   "hero": {
-    "headline": "Everyday shop work handled,\nwhile you focus on customers.",
-    "subtitle": "Customer messages, appointments, daily register summaries, and stock alerts run from one calm assistant. No technical skills needed.",
-    "emailPlaceholder": "Your email address",
-    "businessTypeLabel": "Your business type",
-    "businessTypes": {
-      "cafe": "Café / Bakery",
-      "salon": "Salon / Barbershop",
-      "repair": "Auto & Repair Shop",
-      "retail": "Boutique / Retail",
-      "clinic": "Clinic / Local Service",
-      "other": "Other Business"
-    },
-    "submitCta": "Request Early Access",
-    "submitting": "Saving...",
-    "honestNote": "Join the early access queue and we will invite your business directly as cohorts open.",
-    "previewBadge": "Example Flow",
-    "assistantTitle": "Lognory Shop Assistant",
-    "ui": {
-      "customerQuestion": "Are you open now and do you have gluten-free pastries today?",
-      "assistantReply": "We are open 08:00–21:00 today and fresh batches are ready. Would you like us to set some aside?",
-      "whatsappStatus": "Replied · Waiting for guest",
-      "slotTime": "15:00",
-      "slotClient": "Sarah Miller",
-      "slotStatus": "Refilled after cancel",
-      "slotNote": "Confirmed with the next waiting client in four minutes.",
-      "receiptsLabel": "Receipts Today",
-      "receiptsValue": "42 issued",
-      "topProductLabel": "Top Item",
-      "topProductValue": "Filter Coffee",
-      "summaryNote": "Evening summary delivered straight to the owner's phone.",
-      "stockItem": "Espresso Beans · 12 kg",
-      "stockSupplier": "North Roast (Saved Supplier)",
-      "stockStatus": "Below 3-day stock buffer",
-      "approveBtn": "Approve Order",
-      "approvedBtn": "Approved & Sent"
-    },
-    "cards": {
-      "whatsapp": {
-        "title": "WhatsApp",
-        "status": "3 customer replies sent",
-        "preview": "Customer: \"Are you open now and do you have gluten-free pastries?\" → Lognory: \"We are open 08:00–21:00 today and fresh batches are ready. Would you like us to set some aside?\""
+    "headline": "Monitor Python & C# logs live. Find root cause in seconds.",
+    "subtitle": "High-speed structured log ingestion, live tail streaming, and instant trace search without heavy infrastructure overhead.",
+    "ctaPrimary": "Start with SDK",
+    "ctaSecondary": "Explore Features",
+    "runtimesLine": "Python 3.11+ · C# .NET 8+ · TR / EN / DE",
+    "monitor": {
+      "liveBadge": "LIVE",
+      "pausedBadge": "PAUSED",
+      "sampleLabel": "Sample Stream",
+      "searchPlaceholder": "level:error OR service:billing-api",
+      "filters": {
+        "all": "All",
+        "info": "INFO",
+        "warn": "WARN",
+        "error": "ERROR"
       },
-      "appointment": {
-        "title": "Bookings",
-        "status": "15:00 slot refilled",
-        "preview": "When the 15:00 booking canceled, Lognory messaged the next waiting client and refilled the open chair in four minutes."
-      },
-      "register": {
-        "title": "Register",
-        "status": "Evening summary ready",
-        "preview": "Closing recap sent to your phone: 42 receipts issued, filter coffee led today's sales, and tomorrow's prep notes are ready."
-      },
-      "stock": {
-        "title": "Stock",
-        "status": "Bean reorder drafted",
-        "preview": "Espresso beans fell below a three-day buffer. A 12 kg draft order for your usual roaster is waiting for your single-tap approval."
-      }
+      "empty": "No sample log lines match the current query or severity filter.",
+      "entries": [
+        {
+          "id": "log-1",
+          "timestamp": "18:58:04.112",
+          "level": "INFO",
+          "runtime": "Python",
+          "message": "billing.invoice.created 12ms",
+          "service": "billing-api",
+          "traceId": "tr_41d8a2c",
+          "payload": "{\n  \"service\": \"billing-api\",\n  \"runtime\": \"python-3.12\",\n  \"trace_id\": \"tr_41d8a2c\",\n  \"duration_ms\": 12,\n  \"status\": \"committed\"\n}"
+        },
+        {
+          "id": "log-2",
+          "timestamp": "18:58:06.405",
+          "level": "WARN",
+          "runtime": "C# .NET",
+          "message": "pos.gateway.retry attempt=2",
+          "service": "pos-worker",
+          "traceId": "tr_82b1f09",
+          "payload": "{\n  \"service\": \"pos-worker\",\n  \"runtime\": \"dotnet-8.0\",\n  \"trace_id\": \"tr_82b1f09\",\n  \"attempt\": 2,\n  \"endpoint\": \"gateway-eu-1\"\n}"
+        },
+        {
+          "id": "log-3",
+          "timestamp": "18:58:09.018",
+          "level": "ERROR",
+          "runtime": "Python",
+          "message": "auth.token.expired status=401",
+          "service": "auth-api",
+          "traceId": "tr_9f82a1c4",
+          "payload": "{\n  \"service\": \"auth-api\",\n  \"runtime\": \"python-3.12\",\n  \"trace_id\": \"tr_9f82a1c4\",\n  \"status\": 401,\n  \"error\": \"SignatureExpired\"\n}"
+        },
+        {
+          "id": "log-4",
+          "timestamp": "18:58:11.290",
+          "level": "INFO",
+          "runtime": "C# .NET",
+          "message": "orders.worker.processed count=14",
+          "service": "orders-worker",
+          "traceId": "tr_55c0e71",
+          "payload": "{\n  \"service\": \"orders-worker\",\n  \"runtime\": \"dotnet-8.0\",\n  \"trace_id\": \"tr_55c0e71\",\n  \"batch_size\": 14,\n  \"wal_offset\": 98440\n}"
+        }
+      ]
     }
   },
-  "dailyFlow": {
-    "heading": "What Lognory handles throughout your day",
-    "subcopy": "From opening the shutters to locking up at night, it keeps routine shop tasks moving and asks before taking key steps.",
-    "sampleTag": "Example Scenario",
-    "periods": [
+  "sdk": {
+    "heading": "Connect to your Python and C# apps in minutes",
+    "subcopy": "Stream structured events straight into Lognory without rewriting your existing Python logging handlers or .NET ILogger / Serilog pipeline.",
+    "pythonTab": "Python",
+    "csharpTab": "C# .NET",
+    "installLabel": "Install",
+    "copyCode": "Copy Snippet",
+    "copied": "Copied",
+    "specs": [
       {
-        "id": "morning",
-        "label": "Morning Opening",
-        "items": [
-          {
-            "title": "Wake up to clear answers instead of missed messages",
-            "summary": "Replies politely to overnight questions about hours, directions, and standard prices, while setting special requests aside for your morning review.",
-            "control": "Choose automatic replies or draft-only mode that waits for your approval."
-          },
-          {
-            "title": "Low-stock checklist ready before the counter gets busy",
-            "summary": "Looks at recent sales pace, flags supplies running low, and prepares a draft order for your regular supplier.",
-            "control": "Nothing is ever ordered until you tap Approve."
-          }
-        ]
+        "label": "Non-Blocking Ingestion",
+        "value": "In-memory ring buffering and async background WAL writes"
       },
       {
-        "id": "midday",
-        "label": "Midday Rush",
-        "items": [
-          {
-            "title": "No customer left waiting, no open chair wasted",
-            "summary": "Answers incoming WhatsApp inquiries while you serve people in person, and notifies waitlist clients whenever a booking cancels.",
-            "control": "Your pricing rules and discount boundaries are never crossed."
-          },
-          {
-            "title": "Receipts and service notes organized automatically",
-            "summary": "Gathers details from completed sales or repair tickets so clean invoice drafts are ready for your bookkeeper.",
-            "control": "Every action stays listed in a plain, chronological shop notebook."
-          }
-        ]
+        "label": "Indexed JSON Fields",
+        "value": "Query nested attributes directly without fragile regexes"
       },
       {
-        "id": "evening",
-        "label": "Evening Close",
-        "items": [
-          {
-            "title": "Plain-language closing summary on your phone",
-            "summary": "Skip complex spreadsheets—get a crisp evening recap showing inquiries answered, bookings filled, and supplies running low.",
-            "control": "Check back at any time to review every step Lognory took."
-          },
-          {
-            "title": "Friendly reminders for tomorrow's appointments",
-            "summary": "Sends warm evening reminders to next-day clients to cut down on forgotten bookings.",
-            "control": "Matches your shop's natural greeting and tone."
-          }
-        ]
+        "label": "Cross-Runtime Traces",
+        "value": "Follow one trace_id from Python APIs through C# workers"
+      },
+      {
+        "label": "Flexible Storage",
+        "value": "Managed cloud vault or self-hosted node in your own VPC"
       }
     ]
   },
-  "howItWorks": {
-    "heading": "No technical setup—start in three simple steps.",
-    "subcopy": "No code, no confusing dashboards, and no long training. Just tell Lognory how your shop runs.",
-    "steps": [
-      {
-        "stepLabel": "Step One",
-        "title": "Describe your shop and hours",
-        "body": "Share your opening hours, services or products, and how you like to greet customers in just a few minutes."
-      },
-      {
-        "stepLabel": "Step Two",
-        "title": "Pick the chores you want off your plate",
-        "body": "Start with WhatsApp replies and bookings alone, or turn on stock alerts and evening summaries whenever you are ready."
-      },
-      {
-        "stepLabel": "Step Three",
-        "title": "Stay in control of every decision",
-        "body": "Lognory keeps a readable record of every customer chat and draft prepared, asking your approval on anything sensitive."
-      }
-    ]
-  },
-  "sectors": {
-    "heading": "Ready-made help for every neighborhood trade",
-    "subcopy": "Select your shop type to preview a realistic everyday moment handled by Lognory.",
-    "sampleTag": "Sample Shop Flow",
-    "labels": {
-      "customer": "Customer / Situation",
-      "assistant": "What Lognory Did",
-      "result": "Result for Your Shop"
-    },
+  "features": {
+    "heading": "See the root cause, not raw noise",
+    "subcopy": "Leave plain-text grep behind and inspect production behavior through typed, searchable log events.",
     "items": [
       {
-        "id": "cafe",
-        "title": "Café & Bakery",
-        "tagline": "Catering inquiries, stock alerts & daily recap",
-        "customer": "During the morning rush, messages arrived asking about vegan pastries and a 40-person office breakfast box.",
-        "assistant": "Shared today's fresh menu items immediately and prepared a catering quote draft for your quick review.",
-        "result": "Won the group order without stepping away from the espresso bar, and received a milk-stock reminder before closing."
+        "title": "Real-Time Live Tail",
+        "body": "Watch incoming events from active Python and .NET services stream smoothly in one consolidated view.",
+        "query": "stream --service billing-api --follow"
       },
       {
-        "id": "salon",
-        "title": "Salon, Barbershop & Studio",
-        "tagline": "Cancellation backfilling & client reminders",
-        "customer": "A 15:00 haircut canceled last minute while every stylist was busy with a client.",
-        "assistant": "Messaged two clients on the same-day waitlist and booked the first person who confirmed into the 15:00 slot.",
-        "result": "Zero lost revenue from an empty chair and zero missed calls."
+        "title": "Structured Query Language",
+        "body": "Filter directly by JSON attributes such as status code, duration, runtime, or tenant key.",
+        "query": "level:ERROR AND status>=500 AND duration_ms>400"
       },
       {
-        "id": "repair",
-        "title": "Auto & Repair Service",
-        "tagline": "Ticket status replies & ready invoice drafts",
-        "customer": "A vehicle owner asked whether their car would be ready before evening and what the total came to.",
-        "assistant": "Checked the active repair ticket, confirmed your approved part price, and sent the exact pickup window.",
-        "result": "Fewer status phone calls during wrench time, with the invoice draft ready at pickup."
+        "title": "Python & C# Trace Linking",
+        "body": "Trace a request initiated in FastAPI through a downstream .NET worker using one shared trace_id.",
+        "query": "trace_id:\"tr_9f82a1c4\" | sort timestamp asc"
       },
       {
-        "id": "retail",
-        "title": "Boutique & Local Store",
-        "tagline": "Size checks, holds & parcel updates",
-        "customer": "A shopper asked if the jacket in the window was available in size M and how fast it ships.",
-        "assistant": "Verified the last item on the shelf, replied with same-day dispatch timing, and flagged the piece for you to set aside.",
-        "result": "Prevented double-selling and turned a quick chat into a confirmed order."
+        "title": "Threshold & Spike Alerts",
+        "body": "Trigger immediate notifications whenever specific exception classes or error rates spike.",
+        "query": "alert when count(level:ERROR) > 10 in 1m"
+      }
+    ]
+  },
+  "pipeline": {
+    "heading": "From application code to indexed vault in three steps",
+    "subcopy": "Designed to stay lightweight—no bloated collector clusters required.",
+    "steps": [
+      {
+        "label": "Step 1",
+        "title": "Drop in the Python or .NET SDK",
+        "body": "Install via pip or NuGet and attach your Lognory endpoint token in a single configuration block."
+      },
+      {
+        "label": "Step 2",
+        "title": "Batch asynchronously off-thread",
+        "body": "Structured payloads queue safely in memory and flush in compressed batches with zero request-path blocking."
+      },
+      {
+        "label": "Step 3",
+        "title": "Monitor live and retain cleanly",
+        "body": "Events index immediately for live tailing, severity histograms, and searchable long-term retention."
       }
     ]
   },
   "faq": {
-    "heading": "Clear answers to common shopkeeper questions",
+    "heading": "Frequently asked engineering questions",
     "items": [
       {
-        "q": "Could the assistant quote the wrong price or promise something I didn't approve?",
-        "a": "No. You set your exact price list, discount limits, and service rules upfront. Whenever a request is custom or uncertain, Lognory pauses and asks you first."
+        "q": "Does Lognory add latency to my Python or C# request handlers?",
+        "a": "No. Both SDKs enqueue structured events into an in-memory buffer and flush asynchronously on a background worker, keeping logging off your critical path."
       },
       {
-        "q": "I am not tech-savvy. Can I set this up myself?",
-        "a": "Yes. There is zero coding or technical configuration. You fill in plain details about your shop, and our team helps guide your initial setup."
+        "q": "Does it work with Python logging or .NET ILogger / Serilog?",
+        "a": "Yes. Attach Lognory as a standard Python logging.Handler or register our .NET ILogger provider and Serilog sink without rewriting existing log calls."
       },
       {
-        "q": "Can I see everything Lognory said or did during the day?",
-        "a": "Always. Every reply, appointment change, and draft order stays in an easy-to-read activity logbook you can check from your phone anytime."
+        "q": "Can we self-host Lognory on our own infrastructure?",
+        "a": "Yes. Lognory is designed to run either as a managed cloud service or as a self-hosted node inside your own servers or private network."
       },
       {
-        "q": "Can it reply to tourists or international customers?",
-        "a": "Yes. Lognory handles Turkish, English, and German naturally while summarizing everything for you in your preferred language."
+        "q": "Why structured JSON storage instead of plain text files?",
+        "a": "Indexing typed fields like status, trace_id, duration_ms, and runtime lets you filter millions of events accurately without writing brittle regexes."
       }
     ]
   },
-  "waitlist": {
-    "heading": "Reserve early access for your shop",
-    "subcopy": "Join the first wave of local businesses trying Lognory. We will help you tailor it to your daily routine.",
-    "highlights": [
-      "Ready-to-use shopkeeper assistant with zero technical jargon",
-      "Priority access for WhatsApp, bookings, and evening summaries",
-      "Guided onboarding tailored to your trade"
-    ],
-    "emailLabel": "Email address",
-    "emailPlaceholder": "owner@yourshop.com",
-    "businessTypeLabel": "Your business type",
-    "noteLabel": "Optional note",
-    "notePlaceholder": "Which daily chore takes up most of your time? (e.g. WhatsApp, bookings...)",
-    "submitCta": "Join Waitlist",
-    "submitting": "Saving...",
-    "successTitle": "You are on the list",
-    "successBody": "Your email is reserved for Lognory early access. We will reach out directly as onboarding spots open.",
-    "duplicateTitle": "Already registered",
-    "duplicateBody": "This email is already on our early access waitlist. We will keep you posted.",
-    "errorInvalidEmail": "Please enter a valid email address.",
-    "errorGeneric": "Something went wrong while saving your request. Please try again.",
-    "privacyNote": "Used strictly for Lognory launch and early access updates."
-  },
-  "devBridge": {
-    "title": "Building software yourself?",
-    "description": "Explore our companion Python & C# log storage platform as a standalone developer service.",
-    "cta": "Explore Lognory Log Platform"
-  },
-  "logPlatform": {
-    "meta": {
-      "title": "Lognory Log Platform — Python & C# Structured Log Storage Engine",
-      "description": "Standalone structured log storage engine with native Python and C# (.NET) SDKs—use it independently or connect it with Lognory AI agents.",
-      "keywords": "python log storage, csharp logging sdk, dotnet structured logs, lognory"
-    },
-    "hero": {
-      "backLink": "Back to Small Business AI",
-      "heading": "Structured log storage built for your Python and C# services.",
-      "subtitle": "Lognory Log Platform captures, indexes, and retains structured events from your applications at high speed—and optionally links directly into Lognory AI workflows.",
-      "ctaPrimary": "Join Developer Waitlist",
-      "ctaSecondary": "View SDK Snippets"
-    },
-    "pillars": [
-      {
-        "title": "Standalone or Agent-Connected",
-        "body": "Run it purely as your Python & .NET log vault, or share trace IDs with Lognory AI agents for full operational context."
-      },
-      {
-        "title": "Indexed JSON & Correlation",
-        "body": "Store typed attributes and correlate requests end-to-end across background workers and APIs."
-      },
-      {
-        "title": "Async Non-Blocking Writes",
-        "body": "Batched background WAL flushing keeps logging overhead off your critical request paths."
-      }
-    ],
-    "inspector": {
-      "title": "Structured Log Vault",
-      "simulationTag": "Sample Developer Stream",
-      "searchPlaceholder": "Search event, service, or trace_id...",
-      "filters": {
-        "all": "All",
-        "python": "Python SDK",
-        "csharp": "C# Worker",
-        "agent": "Agent Link"
-      },
-      "empty": "No matching sample log entries found.",
-      "inspectHint": "Select a row to inspect its structured JSON payload",
-      "entries": [
-        {
-          "id": "lp-1",
-          "timestamp": "18:58:04.112",
-          "level": "INFO",
-          "source": "python",
-          "sourceLabel": "Python SDK",
-          "event": "billing.invoice.persisted",
-          "summary": "18 order line items flushed by Python worker",
-          "traceId": "tr_89f1c",
-          "payload": "{\n  \"sdk\": \"lognory-python\",\n  \"runtime\": \"python 3.12\",\n  \"records\": 18,\n  \"wal_offset\": 98421,\n  \"trace_id\": \"tr_89f1c\"\n}"
-        },
-        {
-          "id": "lp-2",
-          "timestamp": "18:58:11.405",
-          "level": "WARN",
-          "source": "csharp",
-          "sourceLabel": "C# Worker",
-          "event": "pos.gateway.retry_succeeded",
-          "summary": ".NET 8 background service reconnected on attempt #2",
-          "traceId": "tr_42a0b",
-          "payload": "{\n  \"sdk\": \"Lognory.Client\",\n  \"runtime\": \".NET 8.0\",\n  \"attempt\": 2,\n  \"terminal_id\": \"POS-02\",\n  \"trace_id\": \"tr_42a0b\"\n}"
-        },
-        {
-          "id": "lp-3",
-          "timestamp": "18:58:19.890",
-          "level": "INFO",
-          "source": "agent",
-          "sourceLabel": "AI Agent",
-          "event": "agent.whatsapp.order_confirmed",
-          "summary": "Assistant action correlated with backend service trace_id",
-          "traceId": "tr_89f1c",
-          "payload": "{\n  \"agent\": \"shop-assistant\",\n  \"channel\": \"whatsapp\",\n  \"linked_service\": \"billing-api\",\n  \"trace_id\": \"tr_89f1c\"\n}"
-        }
-      ]
-    },
-    "sdk": {
-      "heading": "Integrate in minutes with Python and C#",
-      "subcopy": "Send structured events and trace spans into Lognory using lightweight native packages.",
-      "pythonTab": "Python 3.11+",
-      "csharpTab": "C# .NET 8+",
-      "installLabel": "Install",
-      "copyCode": "Copy Snippet",
-      "copied": "Copied",
-      "specs": [
-        {
-          "label": "Language Packages",
-          "value": "Official lognory (PyPI) and Lognory.Client (NuGet) SDKs"
-        },
-        {
-          "label": "Schema & Query",
-          "value": "Indexed JSON documents with instant trace_id correlation"
-        },
-        {
-          "label": "Flexible Hosting",
-          "value": "Managed cloud vault or self-hosted storage node"
-        }
-      ]
-    },
-    "waitlist": {
-      "heading": "Join the developer early access list",
-      "subcopy": "Get preview access keys for our Python and C# log storage SDKs as soon as cohorts open.",
-      "emailLabel": "Developer / Work email",
-      "emailPlaceholder": "dev@company.com",
-      "stackLabel": "Primary runtime",
-      "stacks": {
-        "python": "Python",
-        "csharp": "C# / .NET",
-        "both": "Python + C#",
-        "operations": "Agent Integration"
-      },
-      "noteLabel": "Project note (optional)",
-      "notePlaceholder": "Share your daily log volume or current stack...",
-      "submitCta": "Request SDK Access",
-      "submitting": "Submitting..."
-    }
-  },
   "footer": {
-    "tagline": "Approachable AI assistant for small shops, plus a companion Python & C# log storage platform.",
+    "tagline": "High-speed log monitor and structured log storage platform for Python and C# (.NET).",
     "copyright": "© 2026 Lognory. All rights reserved.",
     "languageLabel": "Language"
   }

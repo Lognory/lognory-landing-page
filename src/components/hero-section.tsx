@@ -1,429 +1,299 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { useLocale, useTranslations } from "next-intl";
-import {
-  ArrowRight,
-  MessageCircle,
-  CalendarCheck,
-  ReceiptText,
-  Package,
-  Check,
-  AlertCircle,
-  CheckCircle2,
-  Clock
-} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { ArrowRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from "@/components/ui/select";
-import { LognoryMark } from "@/components/lognory-mark";
-import type { ShopTaskKey } from "@/components/three/stripe-mesh-canvas";
 import { cn } from "@/lib/utils";
 
-const StripeMeshCanvas = dynamic(
+const ObsidianWaveCanvas = dynamic(
   () =>
-    import("@/components/three/stripe-mesh-canvas").then(
-      (mod) => mod.StripeMeshCanvas
+    import("@/components/three/obsidian-wave-canvas").then(
+      (mod) => mod.ObsidianWaveCanvas
     ),
   {
     ssr: false,
     loading: () => (
-      <div className="h-full w-full bg-[radial-gradient(circle_at_25%_20%,#DBEAFE_0%,#EFF6FF_55%,#BFDBFE_100%)]" />
+      <div className="h-full w-full bg-[radial-gradient(ellipse_at_75%_45%,rgba(37,99,235,0.2)_0%,rgba(9,12,16,0.98)_65%)]" />
     )
   }
 );
 
-type BusinessTypeValue =
-  | "cafe"
-  | "salon"
-  | "repair"
-  | "retail"
-  | "clinic"
-  | "other";
+type LevelFilter = "all" | "info" | "warn" | "error";
 
-const TASK_TABS: { key: ShopTaskKey; icon: typeof MessageCircle }[] = [
-  { key: "whatsapp", icon: MessageCircle },
-  { key: "appointment", icon: CalendarCheck },
-  { key: "register", icon: ReceiptText },
-  { key: "stock", icon: Package }
+interface LogEntry {
+  id: string;
+  timestamp: string;
+  level: "INFO" | "WARN" | "ERROR";
+  runtime: string;
+  message: string;
+  service: string;
+  traceId: string;
+  payload: string;
+}
+
+const HISTOGRAM_BARS: { height: number; level: "INFO" | "WARN" | "ERROR" }[] = [
+  { height: 28, level: "INFO" },
+  { height: 42, level: "INFO" },
+  { height: 22, level: "INFO" },
+  { height: 54, level: "INFO" },
+  { height: 35, level: "INFO" },
+  { height: 64, level: "INFO" },
+  { height: 40, level: "INFO" },
+  { height: 26, level: "INFO" },
+  { height: 46, level: "INFO" },
+  { height: 58, level: "WARN" },
+  { height: 38, level: "INFO" },
+  { height: 76, level: "ERROR" },
+  { height: 48, level: "INFO" },
+  { height: 32, level: "INFO" },
+  { height: 60, level: "WARN" },
+  { height: 45, level: "INFO" },
+  { height: 52, level: "WARN" },
+  { height: 84, level: "ERROR" },
+  { height: 62, level: "WARN" },
+  { height: 38, level: "INFO" },
+  { height: 48, level: "INFO" },
+  { height: 30, level: "INFO" },
+  { height: 66, level: "WARN" },
+  { height: 92, level: "ERROR" },
+  { height: 56, level: "WARN" },
+  { height: 44, level: "INFO" },
+  { height: 34, level: "INFO" },
+  { height: 72, level: "ERROR" },
+  { height: 50, level: "WARN" },
+  { height: 40, level: "INFO" },
+  { height: 58, level: "INFO" },
+  { height: 36, level: "INFO" },
+  { height: 44, level: "WARN" },
+  { height: 30, level: "INFO" }
 ];
 
 export function HeroSection() {
   const t = useTranslations("hero");
-  const tw = useTranslations("waitlist");
-  const locale = useLocale();
+  const entries = t.raw("monitor.entries") as LogEntry[];
 
-  const [activeTask, setActiveTask] = useState<ShopTaskKey>("whatsapp");
-  const [stockApproved, setStockApproved] = useState(false);
-  const [email, setEmail] = useState("");
-  const [businessType, setBusinessType] = useState<BusinessTypeValue>("cafe");
-  const [website, setWebsite] = useState("");
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "created" | "exists" | "error"
-  >("idle");
-  const [errorMsg, setErrorMsg] = useState("");
+  const [isLive, setIsLive] = useState(true);
+  const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
+  const [query, setQuery] = useState("");
+  const [expandedId, setExpandedId] = useState<string>("log-3");
 
-  const businessTypeKeys: BusinessTypeValue[] = [
-    "cafe",
-    "salon",
-    "repair",
-    "retail",
-    "clinic",
-    "other"
-  ];
+  const filterKeys: LevelFilter[] = ["all", "info", "warn", "error"];
 
-  async function handleWaitlistSubmit(e: FormEvent) {
-    e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setStatus("error");
-      setErrorMsg(tw("errorInvalidEmail"));
-      return;
-    }
-
-    setStatus("loading");
-    setErrorMsg("");
-
-    try {
-      const res = await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: trimmed,
-          role: "business",
-          businessType,
-          stack: "operations",
-          sourcePage: "home",
-          locale,
-          website
-        })
-      });
-
-      const data = (await res.json()) as {
-        ok?: boolean;
-        alreadyRegistered?: boolean;
-        error?: string;
-      };
-
-      if (!res.ok || !data.ok) {
-        setStatus("error");
-        setErrorMsg(
-          data.error === "validation_error"
-            ? tw("errorInvalidEmail")
-            : tw("errorGeneric")
-        );
-        return;
-      }
-
-      if (data.alreadyRegistered) {
-        setStatus("exists");
-      } else {
-        setStatus("created");
-        setEmail("");
-      }
-    } catch {
-      setStatus("error");
-      setErrorMsg(tw("errorGeneric"));
-    }
-  }
+  const filteredEntries = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return entries.filter((entry) => {
+      const matchesLevel =
+        levelFilter === "all" || entry.level.toLowerCase() === levelFilter;
+      const matchesQuery =
+        !q ||
+        entry.message.toLowerCase().includes(q) ||
+        entry.service.toLowerCase().includes(q) ||
+        entry.runtime.toLowerCase().includes(q) ||
+        entry.traceId.toLowerCase().includes(q) ||
+        entry.level.toLowerCase().includes(q);
+      return matchesLevel && matchesQuery;
+    });
+  }, [entries, levelFilter, query]);
 
   return (
     <section
+      id="live-monitor"
       aria-labelledby="hero-heading"
-      className="bg-white px-5 pt-10 pb-16 sm:px-8 lg:px-12 lg:pt-16 lg:pb-24"
+      className="relative overflow-hidden bg-[#090C10] px-5 pt-12 pb-16 sm:px-8 lg:px-12 lg:pt-16 lg:pb-24"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Crisp White Typography & Spacious shadcn Waitlist */}
-        <div className="space-y-6 lg:col-span-6">
+      {/* Subtle Silky Dark Sapphire Three.js GLSL Wave */}
+      <div className="pointer-events-none absolute inset-0 z-0 opacity-90">
+        <ObsidianWaveCanvas />
+      </div>
+
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        {/* Left 46% (5 cols): Developer Headline + SDK & Feature CTAs */}
+        <div className="space-y-6 lg:col-span-5">
           <h1
             id="hero-heading"
-            className="font-display whitespace-pre-line text-[clamp(2.3rem,4.1vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0F172A]"
+            className="font-display text-[clamp(2.25rem,3.8vw,3.45rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#F8FAFC]"
           >
             {t("headline")}
           </h1>
 
-          <p className="max-w-[50ch] text-base leading-relaxed text-[#475569] sm:text-lg">
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#94A3B8] sm:text-lg">
             {t("subtitle")}
           </p>
 
-          <form
-            onSubmit={handleWaitlistSubmit}
-            noValidate
-            className="max-w-xl space-y-2.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5"
-          >
-            <input
-              type="text"
-              name="website"
-              value={website}
-              onChange={(e) => setWebsite(e.target.value)}
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              className="hidden"
-            />
-
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_205px]">
-              <label htmlFor="hero-shop-email" className="sr-only">
-                {tw("emailLabel")}
-              </label>
-              <Input
-                id="hero-shop-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (status !== "idle") setStatus("idle");
-                }}
-                placeholder={t("emailPlaceholder")}
-                className="h-12 bg-white"
-              />
-
-              <Select
-                value={businessType}
-                onValueChange={(val) =>
-                  setBusinessType(val as BusinessTypeValue)
-                }
-              >
-                <SelectTrigger
-                  aria-label={t("businessTypeLabel")}
-                  className="h-12 bg-white"
-                >
-                  <SelectValue placeholder={t("businessTypeLabel")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {businessTypeKeys.map((key) => (
-                    <SelectItem key={key} value={key}>
-                      {t(`businessTypes.${key}`)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              disabled={status === "loading"}
-              className="h-12 w-full"
-            >
-              <span>
-                {status === "loading" ? t("submitting") : t("submitCta")}
-              </span>
-              <ArrowRight className="h-4 w-4" />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button asChild variant="primary" size="lg" className="h-11 px-6">
+              <a href="#sdk">
+                {t("ctaPrimary")}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
             </Button>
-          </form>
+            <Button asChild variant="secondary" size="lg" className="h-11 px-6">
+              <a href="#features">{t("ctaSecondary")}</a>
+            </Button>
+          </div>
 
-          {status === "created" && (
-            <p
-              role="status"
-              className="flex items-center gap-2 text-sm font-medium text-[#047857]"
-            >
-              <Check className="h-4 w-4 shrink-0" />
-              <span>{tw("successBody")}</span>
-            </p>
-          )}
-
-          {status === "exists" && (
-            <p
-              role="status"
-              className="flex items-center gap-2 text-sm font-medium text-[#1D4ED8]"
-            >
-              <Check className="h-4 w-4 shrink-0" />
-              <span>{tw("duplicateBody")}</span>
-            </p>
-          )}
-
-          {status === "error" && (
-            <p
-              role="alert"
-              className="flex items-center gap-2 text-sm font-medium text-[#DC2626]"
-            >
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{errorMsg}</span>
-            </p>
-          )}
-
-          {status === "idle" && (
-            <p className="text-sm text-[#64748B]">{t("honestNote")}</p>
-          )}
+          <p className="font-mono-code text-xs text-[#64748B]">
+            {t("runtimesLine")}
+          </p>
         </div>
 
-        {/* Right Column: Silky Three.js Shader Mesh + Crisp Product UI Preview */}
-        <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-3xl border border-[#E2E8F0] p-4 sm:p-6 lg:p-7">
-            {/* Flowing Three.js Shader Backdrop */}
-            <div className="absolute inset-0 z-0">
-              <StripeMeshCanvas activeTask={activeTask} />
-            </div>
+        {/* Right 54% (7 cols): Interactive Live Log Monitor Window */}
+        <div className="lg:col-span-7">
+          <div className="overflow-hidden rounded-2xl border border-[#1E2733] bg-[#11161D]/95 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.75)] backdrop-blur-md">
+            {/* Monitor Top Bar */}
+            <div className="flex flex-wrap items-center gap-2.5 border-b border-[#1E2733] bg-[#0E1319] px-4 py-3">
+              <button
+                type="button"
+                onClick={() => setIsLive((prev) => !prev)}
+                aria-pressed={isLive}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 font-mono-code text-[11px] font-semibold transition-colors cursor-pointer",
+                  isLive
+                    ? "border-[#10B981]/35 bg-[#10B981]/15 text-[#34D399]"
+                    : "border-[#2A3646] bg-[#161D27] text-[#94A3B8]"
+                )}
+              >
+                <span
+                  className={cn(
+                    "h-2 w-2 rounded-full",
+                    isLive ? "bg-[#10B981] animate-pulse" : "bg-[#64748B]"
+                  )}
+                />
+                <span>
+                  {isLive ? t("monitor.liveBadge") : t("monitor.pausedBadge")}
+                </span>
+              </button>
 
-            {/* Interactive Lognory Shop Assistant Product Card */}
-            <div className="relative z-10 rounded-2xl border border-white/90 bg-white/95 shadow-[0_24px_48px_-16px_rgba(15,23,42,0.18)] backdrop-blur-md">
-              {/* Top Window Header */}
-              <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
-                <div className="flex items-center gap-2.5">
-                  <LognoryMark tone="dark" className="h-6 w-6" />
-                  <span className="font-display text-sm font-bold text-[#0F172A]">
-                    {t("assistantTitle")}
-                  </span>
-                </div>
-                <Badge variant="blue">{t("previewBadge")}</Badge>
+              <div className="relative min-w-[180px] flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
+                <Input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("monitor.searchPlaceholder")}
+                  aria-label={t("monitor.searchPlaceholder")}
+                  className="h-8 border-[#1E2733] bg-[#090C10] pl-8 font-mono-code text-xs"
+                />
               </div>
 
-              {/* 4 Interactive Task Tabs */}
               <div
-                role="tablist"
-                aria-label={t("assistantTitle")}
-                className="grid grid-cols-2 gap-1.5 border-b border-[#E2E8F0] bg-[#F8FAFC] p-2 sm:grid-cols-4"
+                role="group"
+                aria-label="Severity filter"
+                className="flex flex-wrap items-center gap-1"
               >
-                {TASK_TABS.map(({ key, icon: Icon }) => {
-                  const isActive = activeTask === key;
+                {filterKeys.map((key) => {
+                  const active = levelFilter === key;
                   return (
                     <button
                       key={key}
                       type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveTask(key)}
+                      onClick={() => setLevelFilter(key)}
+                      aria-pressed={active}
                       className={cn(
-                        "flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer",
-                        isActive
-                          ? "bg-white text-[#2563EB] shadow-xs ring-1 ring-[#E2E8F0]"
-                          : "text-[#475569] hover:text-[#0F172A]"
+                        "rounded-md px-2.5 py-1 font-mono-code text-[11px] font-medium transition-colors cursor-pointer",
+                        active
+                          ? "bg-[#2563EB] text-white"
+                          : "bg-[#161D27] text-[#94A3B8] hover:text-white"
                       )}
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">{t(`cards.${key}.title`)}</span>
+                      {t(`monitor.filters.${key}`)}
                     </button>
                   );
                 })}
               </div>
+            </div>
 
-              {/* Live Task Preview Body */}
-              <div role="tabpanel" className="min-h-[260px] p-4 sm:p-5">
-                {activeTask === "whatsapp" && (
-                  <div className="space-y-3.5">
-                    <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F1F5F9] px-4 py-3 text-sm text-[#0F172A]">
-                      {t("ui.customerQuestion")}
-                    </div>
-
-                    <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm bg-[#2563EB] px-4 py-3 text-sm text-white shadow-xs">
-                      {t("ui.assistantReply")}
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-3 text-xs text-[#475569]">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-[#047857]">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        {t("cards.whatsapp.status")}
-                      </span>
-                      <span>{t("ui.whatsappStatus")}</span>
-                    </div>
-                  </div>
-                )}
-
-                {activeTask === "appointment" && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#EFF6FF] font-display text-sm font-bold text-[#2563EB]">
-                          {t("ui.slotTime")}
-                        </span>
-                        <div>
-                          <p className="text-sm font-semibold text-[#0F172A]">
-                            {t("ui.slotClient")}
-                          </p>
-                          <p className="text-xs text-[#475569]">
-                            {t("ui.slotStatus")}
-                          </p>
-                        </div>
-                      </div>
-                      <Badge variant="emerald">{t("cards.appointment.status")}</Badge>
-                    </div>
-
-                    <p className="rounded-xl border border-[#E2E8F0] bg-white p-4 text-sm leading-relaxed text-[#475569]">
-                      {t("ui.slotNote")}
-                    </p>
-                  </div>
-                )}
-
-                {activeTask === "register" && (
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                        <span className="text-xs font-medium text-[#64748B]">
-                          {t("ui.receiptsLabel")}
-                        </span>
-                        <p className="mt-1 font-display text-xl font-bold text-[#0F172A]">
-                          {t("ui.receiptsValue")}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                        <span className="text-xs font-medium text-[#64748B]">
-                          {t("ui.topProductLabel")}
-                        </span>
-                        <p className="mt-1 font-display text-xl font-bold text-[#2563EB]">
-                          {t("ui.topProductValue")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-sm font-medium text-[#1D4ED8]">
-                      <CheckCircle2 className="h-4 w-4 shrink-0" />
-                      <span>{t("ui.summaryNote")}</span>
-                    </div>
-                  </div>
-                )}
-
-                {activeTask === "stock" && (
-                  <div className="space-y-4">
-                    <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="font-display text-base font-bold text-[#0F172A]">
-                          {t("ui.stockItem")}
-                        </p>
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#B45309]">
-                          <Clock className="h-3.5 w-3.5" />
-                          {t("ui.stockStatus")}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-[#475569]">
-                        {t("ui.stockSupplier")}
-                      </p>
-                    </div>
-
-                    <Button
-                      type="button"
-                      variant={stockApproved ? "outline" : "primary"}
-                      onClick={() => setStockApproved((prev) => !prev)}
-                      className={cn(
-                        "w-full",
-                        stockApproved
-                          ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857] hover:bg-[#D1FAE5]"
-                          : ""
-                      )}
-                    >
-                      {stockApproved ? (
-                        <>
-                          <CheckCircle2 className="h-4 w-4" />
-                          <span>{t("ui.approvedBtn")}</span>
-                        </>
-                      ) : (
-                        <span>{t("ui.approveBtn")}</span>
-                      )}
-                    </Button>
-                  </div>
-                )}
+            {/* Volume Histogram Strip */}
+            <div className="border-b border-[#1E2733] bg-[#0D1117] px-4 py-3">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-mono-code text-[10px] uppercase tracking-wider text-[#64748B]">
+                  {t("monitor.sampleLabel")}
+                </span>
+                <span className="font-mono-code text-[10px] text-[#64748B]">
+                  Python · C# .NET
+                </span>
               </div>
+              <div
+                aria-hidden="true"
+                className="flex h-12 items-end gap-1"
+              >
+                {HISTOGRAM_BARS.map((bar, idx) => {
+                  const dimmed =
+                    levelFilter !== "all" &&
+                    bar.level.toLowerCase() !== levelFilter;
+                  const barColor =
+                    bar.level === "ERROR"
+                      ? "bg-[#F43F5E]"
+                      : bar.level === "WARN"
+                        ? "bg-[#F59E0B]"
+                        : "bg-[#10B981]";
+
+                  return (
+                    <span
+                      key={idx}
+                      style={{ height: `${bar.height}%` }}
+                      className={cn(
+                        "flex-1 rounded-t-[2px] transition-opacity duration-200",
+                        barColor,
+                        dimmed ? "opacity-15" : "opacity-90"
+                      )}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Live Structured Log Rows */}
+            <div className="divide-y divide-[#1E2733]">
+              {filteredEntries.length === 0 ? (
+                <div className="px-4 py-10 text-center font-mono-code text-xs text-[#64748B]">
+                  {t("monitor.empty")}
+                </div>
+              ) : (
+                filteredEntries.map((entry) => {
+                  const isExpanded = expandedId === entry.id;
+                  const levelVariant =
+                    entry.level === "ERROR"
+                      ? "error"
+                      : entry.level === "WARN"
+                        ? "warn"
+                        : "info";
+
+                  return (
+                    <div key={entry.id}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedId(isExpanded ? "" : entry.id)
+                        }
+                        aria-expanded={isExpanded}
+                        className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left font-mono-code text-xs transition-colors hover:bg-[#161D27]/70 cursor-pointer"
+                      >
+                        <span className="text-[#64748B]">{entry.timestamp}</span>
+                        <Badge variant={levelVariant} className="rounded px-1.5 py-0 text-[10px]">
+                          {entry.level}
+                        </Badge>
+                        <span className="text-[#94A3B8]">[{entry.runtime}]</span>
+                        <span className="min-w-0 flex-1 truncate text-[#E2E8F0]">
+                          {entry.message}
+                        </span>
+                      </button>
+
+                      {isExpanded && (
+                        <div className="border-t border-[#1E2733] bg-[#090C10] px-5 py-3">
+                          <pre className="overflow-x-auto font-mono-code text-xs leading-relaxed text-[#93C5FD]">
+                            <code>{entry.payload}</code>
+                          </pre>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, ArrowLeft } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, routing, usePathname, type Locale } from "@/i18n/routing";
 import { LognoryMark } from "@/components/lognory-mark";
@@ -20,89 +20,42 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const isLogPlatform = pathname.includes("/log-platform");
-
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#1E2733] bg-[#090C10]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center gap-5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2.5 text-[#0F172A] transition-opacity hover:opacity-85"
-          >
-            <LognoryMark tone="dark" />
-            <span className="font-display text-xl font-bold tracking-[-0.02em]">
-              Lognory
-            </span>
-          </Link>
-
-          {isLogPlatform && (
-            <Link
-              href="/"
-              className="hidden items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-medium text-[#475569] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] md:inline-flex"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{t("backToAgents")}</span>
-            </Link>
-          )}
-        </div>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2.5 text-[#F8FAFC] transition-opacity hover:opacity-85"
+        >
+          <LognoryMark />
+          <span className="font-display text-lg font-bold tracking-[-0.02em]">
+            Lognory
+          </span>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-8 lg:flex"
         >
-          {!isLogPlatform ? (
-            <>
-              <a
-                href="#neler-yapar"
-                className="text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]"
-              >
-                {t("whatItDoes")}
-              </a>
-              <a
-                href="#nasil-calisir"
-                className="text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]"
-              >
-                {t("howItWorks")}
-              </a>
-              <a
-                href="#sektorler"
-                className="text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]"
-              >
-                {t("sectors")}
-              </a>
-              <span className="h-4 w-px bg-[#CBD5E1]" aria-hidden="true" />
-              <Link
-                href="/log-platform"
-                className="text-sm font-medium text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
-              >
-                {t("logPlatform")}
-              </Link>
-            </>
-          ) : (
-            <>
-              <a
-                href="#log-vault"
-                className="text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]"
-              >
-                Log Vault
-              </a>
-              <a
-                href="#sdk"
-                className="text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]"
-              >
-                Python &amp; C#
-              </a>
-              <span className="h-4 w-px bg-[#CBD5E1]" aria-hidden="true" />
-              <Link
-                href="/"
-                className="text-sm font-medium text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
-              >
-                {t("backToAgents")}
-              </Link>
-            </>
-          )}
+          <a
+            href="#live-monitor"
+            className="text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+          >
+            {t("liveMonitor")}
+          </a>
+          <a
+            href="#sdk"
+            className="text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+          >
+            {t("sdk")}
+          </a>
+          <a
+            href="#features"
+            className="text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+          >
+            {t("features")}
+          </a>
         </nav>
 
         {/* Right Controls */}
@@ -110,21 +63,21 @@ export function SiteHeader() {
           <div
             role="group"
             aria-label="Language switcher"
-            className="flex items-center gap-1 text-xs font-medium"
+            className="flex items-center gap-1 font-mono-code text-xs"
           >
             {routing.locales.map((loc, idx) => {
               const isActive = loc === locale;
               return (
                 <span key={loc} className="inline-flex items-center gap-1">
-                  {idx > 0 && <span className="text-[#CBD5E1]">/</span>}
+                  {idx > 0 && <span className="text-[#334155]">/</span>}
                   <Link
                     href={pathname}
                     locale={loc}
                     className={cn(
                       "rounded-md px-1.5 py-1 uppercase transition-colors",
                       isActive
-                        ? "bg-[#EFF6FF] font-semibold text-[#1D4ED8]"
-                        : "text-[#64748B] hover:text-[#0F172A]"
+                        ? "bg-[#2563EB]/15 font-semibold text-[#93C5FD]"
+                        : "text-[#64748B] hover:text-[#F8FAFC]"
                     )}
                   >
                     {loc}
@@ -135,15 +88,13 @@ export function SiteHeader() {
           </div>
 
           <Button asChild variant="primary" size="sm" className="hidden sm:inline-flex">
-            <a href={isLogPlatform ? "#dev-waitlist" : "#waitlist"}>
-              {t("joinWaitlist")}
-            </a>
+            <a href="#sdk">{t("getStarted")}</a>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
-                variant="outline"
+                variant="secondary"
                 size="icon"
                 aria-label={t("menuLabel")}
                 className="h-9 w-9 lg:hidden"
@@ -152,68 +103,33 @@ export function SiteHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent>
-              <SheetTitle className="flex items-center gap-2.5 border-b border-[#E2E8F0] pb-4">
-                <LognoryMark tone="dark" />
+              <SheetTitle className="flex items-center gap-2.5 border-b border-[#1E2733] pb-4">
+                <LognoryMark />
                 <span className="font-display text-lg font-bold">Lognory</span>
               </SheetTitle>
 
               <nav className="mt-6 flex flex-col gap-2">
-                {!isLogPlatform ? (
-                  <>
-                    <a
-                      href="#neler-yapar"
-                      onClick={() => setOpen(false)}
-                      className="rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
-                    >
-                      {t("whatItDoes")}
-                    </a>
-                    <a
-                      href="#nasil-calisir"
-                      onClick={() => setOpen(false)}
-                      className="rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
-                    >
-                      {t("howItWorks")}
-                    </a>
-                    <a
-                      href="#sektorler"
-                      onClick={() => setOpen(false)}
-                      className="rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
-                    >
-                      {t("sectors")}
-                    </a>
-                    <Link
-                      href="/log-platform"
-                      onClick={() => setOpen(false)}
-                      className="mt-2 rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] px-3 py-2.5 text-sm font-semibold text-[#1D4ED8]"
-                    >
-                      {t("logPlatform")}
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <a
-                      href="#log-vault"
-                      onClick={() => setOpen(false)}
-                      className="rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
-                    >
-                      Log Vault
-                    </a>
-                    <a
-                      href="#sdk"
-                      onClick={() => setOpen(false)}
-                      className="rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
-                    >
-                      Python &amp; C#
-                    </a>
-                    <Link
-                      href="/"
-                      onClick={() => setOpen(false)}
-                      className="mt-2 rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] px-3 py-2.5 text-sm font-semibold text-[#1D4ED8]"
-                    >
-                      {t("backToAgents")}
-                    </Link>
-                  </>
-                )}
+                <a
+                  href="#live-monitor"
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-base font-medium text-[#E2E8F0] hover:bg-[#161D27]"
+                >
+                  {t("liveMonitor")}
+                </a>
+                <a
+                  href="#sdk"
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-base font-medium text-[#E2E8F0] hover:bg-[#161D27]"
+                >
+                  {t("sdk")}
+                </a>
+                <a
+                  href="#features"
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-base font-medium text-[#E2E8F0] hover:bg-[#161D27]"
+                >
+                  {t("features")}
+                </a>
               </nav>
 
               <div className="mt-auto pt-6">
@@ -223,9 +139,7 @@ export function SiteHeader() {
                   className="w-full"
                   onClick={() => setOpen(false)}
                 >
-                  <a href={isLogPlatform ? "#dev-waitlist" : "#waitlist"}>
-                    {t("joinWaitlist")}
-                  </a>
+                  <a href="#sdk">{t("getStarted")}</a>
                 </Button>
               </div>
             </SheetContent>

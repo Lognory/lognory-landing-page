@@ -12,36 +12,29 @@ Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Three.js, `next-intl`
 
 ## Users
 
-- **Primary — Non-technical small business owners ("küçük esnaf"):** Neighborhood café and bakery owners, barbers and salons, auto repair and service shops, local boutiques, and clinics who want an approachable AI assistant to take care of daily messages, appointments, stock reminders, and evening register summaries without any technical setup.
-- **Secondary — Software developers & technical integrators (Companion Service Page):** Engineers using Python and C# (.NET) who want Lognory's structured log storage engine as an additional service—either standalone or connected to Lognory AI agents.
+- **Primary — Python and C# (.NET) software developers & engineering teams:** Backend developers, DevOps/SRE engineers, and full-stack product teams needing high-speed structured log monitoring, live tailing, trace correlation, and persistent log storage without heavy infrastructure overhead.
 
 ## Product Purpose
 
-Lognory is an everyday AI assistant platform built for small businesses, paired with a separate companion Python & C# log storage platform. On the main storefront, shopkeepers understand how Lognory handles routine business tasks in plain, human language. On the dedicated `/log-platform` route, developers explore and integrate Lognory's Python and C# log storage engine.
+Lognory is a focused, high-speed Log Monitoring and Structured Log Storage platform built natively for Python and C# (.NET) applications. Developers stream structured application events via lightweight SDKs, watch logs live with severity histograms, query by structured attributes and `trace_id`, and retain audit-ready logs cleanly.
 
 ## Brand Commitments
 
-- **Visual Direction ("Sapphire Commerce"):** Pure White (`#FFFFFF`), Cool Slate (`#F8FAFC`), Vibrant Sapphire Blue (`#2563EB`), and Deep Midnight Navy (`#0B1221` / `#0F172A`) at the Stripe / Square / Shopify craft bar.
-- **Hero Centerpiece:** Silky Three.js GLSL flowing light-wave canvas behind a clean interactive Shop Assistant UI preview—never blocky 3D props or dark developer jargon on the main storefront.
-
-## Positioning
-
-- **Main Surface (`/[locale]`):** Speaks 100% in small-business language—zero developer jargon (`SDK`, `JSON`, `WAL`, `trace_id`, `Python`, `C#` never appear outside the subtle bridge link).
-- **Companion Surface (`/[locale]/log-platform`):** Presents Lognory's Python and C# log storage platform cleanly as an additional technical service.
+- **Visual Direction ("Obsidian Sapphire"):** Linear / Vercel dark mode engineering precision — deep carbon-slate ground (`#090C10`), elevated panels (`#11161D`), crisp `1px` borders (`#1E2733`), pure white display typography (`#F8FAFC`), cool slate secondary ink (`#94A3B8`), vibrant electric sapphire (`#2563EB` / `#3B82F6`) primary CTAs, and semantic log severity colors (emerald `#10B981` INFO, amber `#F59E0B` WARN, rose `#F43F5E` ERROR).
+- **Zero Non-Log Content:** Lognory is strictly a developer log monitor & log storage product; no small-business or AI-agent product copy belongs here.
 
 ## Capabilities and Constraints
 
-- Two-page localized architecture (`/[locale]` and `/[locale]/log-platform`) in `tr`, `en`, and `de` via `next-intl`.
-- Full SEO coverage for both routes: localized metadata, `hreflang` alternates, dynamic OpenGraph images, `sitemap.xml`, `robots.txt`, and structured JSON-LD.
-- Waitlist persistence via `POST /api/waitlist` with Zod validation, duplicate handling, optional `WAITLIST_WEBHOOK_URL` forwarding, and local JSON storage (`data/waitlist.json`).
+- Single-product trilingual landing page (`/[locale]` — `tr`, `en`, `de`) via `next-intl`.
+- SEO coverage: localized metadata, `hreflang` alternates, dynamic OpenGraph images, `sitemap.xml`, `robots.txt`, and `DeveloperApplication` + `Organization` JSON-LD.
 
 ## Evidence on Hand
 
-Pre-launch waitlist phase. No live customer counts, testimonials, logos, pricing tiers, or production benchmarks exist yet—NEVER fabricate them. Label all interactive workflow, chat, and log previews clearly as examples.
+No live customer counts, logos, testimonials, pricing tiers, or unverified throughput benchmarks exist yet—NEVER fabricate them. Label all interactive log streams and histograms clearly as sample simulations.
 
 ## Product Principles
 
-1. **Zero jargon for shopkeepers:** Every headline, control, and example on the main page must make sense to a neighborhood shop owner in under three seconds.
-2. **Owner stays in charge:** Show clearly how Lognory asks approval for sensitive actions and provides a plain evening summary.
-3. **Clean separation of audiences:** Keep Python & C# log storage documentation and SDK tools on `/[locale]/log-platform`.
-4. **Native trilingual quality & zero fake proof:** Idiomatic Turkish, English, and German without invented claims.
+1. **Developer signal over noise:** Every headline, code snippet, and log row reflects authentic Python and C# (.NET) engineering workflows.
+2. **Show the mechanism immediately:** Let visitors filter, search, and inspect structured JSON logs right in the first viewport.
+3. **Native trilingual clarity:** Idiomatic Turkish, English, and German across UI, metadata, and docs.
+4. **Zero fabricated benchmarks:** Never claim unverified events/sec or uptime SLAs during pre-launch.

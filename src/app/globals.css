@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --surface-white: #FFFFFF;
-  --surface-subtle: #F8FAFC;
-  --surface-muted: #F1F5F9;
-  --surface-navy: #0B1221;
-  --surface-navy-elevated: #111C33;
-  --brand-blue: #2563EB;
-  --brand-blue-hover: #1D4ED8;
-  --brand-blue-soft: #EFF6FF;
-  --brand-sky: #0EA5E9;
-  --ink-primary: #0F172A;
-  --ink-secondary: #475569;
+  --surface-base: #090C10;
+  --surface-elevated: #0E1319;
+  --surface-panel: #11161D;
+  --surface-input: #0D1117;
+  --brand-sapphire: #2563EB;
+  --brand-sapphire-bright: #3B82F6;
+  --brand-sapphire-hover: #1D4ED8;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #94A3B8;
   --ink-muted: #64748B;
-  --rule-subtle: #E2E8F0;
-  --rule-strong: #CBD5E1;
-  --rule-navy: #1E293B;
+  --rule-subtle: #1E2733;
+  --rule-strong: #2A3646;
+  --log-info: #10B981;
+  --log-warn: #F59E0B;
+  --log-error: #F43F5E;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--surface-white);
+    background-color: var(--surface-base);
     color: var(--ink-primary);
     font-family: var(--font-inter), system-ui, sans-serif;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,11 +37,11 @@
     margin: 0;
     min-height: 100svh;
     overflow-x: hidden;
-    background-color: var(--surface-white);
+    background-color: var(--surface-base);
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    caret-color: var(--brand-blue);
+    caret-color: var(--brand-sapphire-bright);
   }
 
   ::selection {
@@ -49,7 +50,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-blue);
+    outline: 2px solid var(--brand-sapphire-bright);
     outline-offset: 2px;
   }
 
@@ -59,16 +60,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #F1F5F9;
+    background: #090C10;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #CBD5E1;
+    background: #2A3646;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #2563EB;
+    background: #3B82F6;
   }
 }
 

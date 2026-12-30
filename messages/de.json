@@ -1,367 +1,177 @@
 {
   "meta": {
-    "title": "Lognory — KI-Assistent für kleine Betriebe & Handwerk",
-    "description": "Kundenanfragen per WhatsApp, Terminvergabe, Tagesabschluss und Bestandsinfos laufen über einen verständlichen KI-Helfer — ganz ohne Technikwissen.",
-    "keywords": "KI-Assistent KMU, Handwerk Alltagshilfe, WhatsApp Kundenantwort, Terminverwaltung, Tagesübersicht Betrieb",
-    "ogTitle": "Lognory — Der Betriebsalltag läuft mit, während Sie für Kunden da sind.",
-    "ogDescription": "Ein alltagstauglicher KI-Assistent für Cafés, Salons, Werkstätten und lokale Geschäfte."
+    "title": "Lognory — Hochgeschwindigkeits-Log-Monitor für Python & C# (.NET)",
+    "description": "Strukturierte Log-Erfassung, Live-Tail-Überwachung, Trace-Korrelation und schneller Log-Speicher speziell für Python- und C#-(.NET)-Anwendungen.",
+    "keywords": "Log Monitor, Python Logging, C# .NET Logging, strukturierter Log-Speicher, Live-Log-Stream, Trace-Suche",
+    "ogTitle": "Lognory — Python- & C#-Logs live überwachen. Ursachen in Sekunden finden.",
+    "ogDescription": "Strukturierte Log-Erfassung, Live-Tail-Streaming und sofortige Trace-Suche ohne schweren Infrastruktur-Ballast."
   },
   "nav": {
-    "whatItDoes": "Funktionen",
-    "howItWorks": "So funktioniert's",
-    "sectors": "Branchen",
-    "logPlatform": "Log-Plattform",
-    "joinWaitlist": "Warteliste",
-    "backToAgents": "KI für Betriebe",
+    "liveMonitor": "Live-Monitor",
+    "sdk": "Python & C# SDK",
+    "features": "Funktionen",
+    "getStarted": "Jetzt starten",
     "menuLabel": "Menü öffnen"
   },
   "hero": {
-    "headline": "Der Betriebsalltag läuft mit,\nwährend Sie für Kunden da sind.",
-    "subtitle": "WhatsApp-Antworten, Termine, Tagesabschluss und Bestandsinfos laufen über einen klaren Helfer. Ohne technisches Vorwissen.",
-    "emailPlaceholder": "Ihre E-Mail-Adresse",
-    "businessTypeLabel": "Ihre Betriebsart",
-    "businessTypes": {
-      "cafe": "Café / Bäckerei",
-      "salon": "Friseur / Kosmetik",
-      "repair": "Werkstatt / Service",
-      "retail": "Laden / Boutique",
-      "clinic": "Praxis / Dienstleistung",
-      "other": "Sonstiger Betrieb"
-    },
-    "submitCta": "Frühen Zugang anfragen",
-    "submitting": "Wird gespeichert...",
-    "honestNote": "Tragen Sie sich unverbindlich ein – wir laden erste Betriebe direkt zum Start ein.",
-    "previewBadge": "Beispiel",
-    "assistantTitle": "Lognory Betriebshelfer",
-    "ui": {
-      "customerQuestion": "Haben Sie heute geöffnet und gibt es noch frische Brötchen?",
-      "assistantReply": "Wir sind bis 19:00 Uhr da und frische Ware liegt bereit. Sollen wir etwas für Sie zurücklegen?",
-      "whatsappStatus": "Beantwortet · Kunde prüft",
-      "slotTime": "15:00",
-      "slotClient": "Lukas Weber",
-      "slotStatus": "Nach Absage belegt",
-      "slotNote": "Über die Tages-Warteliste in vier Minuten neu bestätigt.",
-      "receiptsLabel": "Heutige Belege",
-      "receiptsValue": "42 Stück",
-      "topProductLabel": "Meistgefragt",
-      "topProductValue": "Filterkaffee",
-      "summaryNote": "Abendbericht direkt auf das Smartphone des Inhabers gesendet.",
-      "stockItem": "Espressobohnen · 12 kg",
-      "stockSupplier": "Rösterei Nord (Stammhändler)",
-      "stockStatus": "Unter 3-Tage-Bestand",
-      "approveBtn": "Bestellung freigeben",
-      "approvedBtn": "Freigegeben & gesendet"
-    },
-    "cards": {
-      "whatsapp": {
-        "title": "WhatsApp",
-        "status": "3 Kunden beantwortet",
-        "preview": "Kunde: „Haben Sie heute geöffnet und gibt es noch frische Brötchen?“ → Lognory: „Wir sind bis 19:00 Uhr da, frische Ware liegt bereit. Sollen wir etwas zurücklegen?“"
+    "headline": "Python- & C#-Logs live überwachen. Ursachen in Sekunden finden.",
+    "subtitle": "Strukturierte Log-Erfassung, Live-Tail-Streaming und sofortige Trace-Suche ohne schweren Infrastruktur-Ballast.",
+    "ctaPrimary": "Mit SDK starten",
+    "ctaSecondary": "Funktionen ansehen",
+    "runtimesLine": "Python 3.11+ · C# .NET 8+ · TR / EN / DE",
+    "monitor": {
+      "liveBadge": "LIVE",
+      "pausedBadge": "PAUSIERT",
+      "sampleLabel": "Beispiel-Stream",
+      "searchPlaceholder": "level:error OR service:billing-api",
+      "filters": {
+        "all": "Alle",
+        "info": "INFO",
+        "warn": "WARN",
+        "error": "ERROR"
       },
-      "appointment": {
-        "title": "Termine",
-        "status": "15:00 Uhr neu belegt",
-        "preview": "Nach einer kurzfristigen Absage um 15:00 Uhr schrieb Lognory der Warteliste und vergab den Termin in vier Minuten neu."
-      },
-      "register": {
-        "title": "Kasse",
-        "status": "Tagesbericht bereit",
-        "preview": "Abendbericht auf dem Handy: 42 Belege heute, Filterkaffee am stärksten gefragt, Einkaufsnotiz für morgen vorbereitet."
-      },
-      "stock": {
-        "title": "Bestand",
-        "status": "Kaffee-Entwurf bereit",
-        "preview": "Kaffeebohnen reichen noch unter drei Tage. Ein 12-kg-Bestellvorschlag für Ihren Stammröster wartet auf Ihre Freigabe."
-      }
+      "empty": "Keine Beispieleinträge passen zu dieser Suche oder Filterstufe.",
+      "entries": [
+        {
+          "id": "log-1",
+          "timestamp": "18:58:04.112",
+          "level": "INFO",
+          "runtime": "Python",
+          "message": "billing.invoice.created 12ms",
+          "service": "billing-api",
+          "traceId": "tr_41d8a2c",
+          "payload": "{\n  \"service\": \"billing-api\",\n  \"runtime\": \"python-3.12\",\n  \"trace_id\": \"tr_41d8a2c\",\n  \"duration_ms\": 12,\n  \"status\": \"committed\"\n}"
+        },
+        {
+          "id": "log-2",
+          "timestamp": "18:58:06.405",
+          "level": "WARN",
+          "runtime": "C# .NET",
+          "message": "pos.gateway.retry attempt=2",
+          "service": "pos-worker",
+          "traceId": "tr_82b1f09",
+          "payload": "{\n  \"service\": \"pos-worker\",\n  \"runtime\": \"dotnet-8.0\",\n  \"trace_id\": \"tr_82b1f09\",\n  \"attempt\": 2,\n  \"endpoint\": \"gateway-eu-1\"\n}"
+        },
+        {
+          "id": "log-3",
+          "timestamp": "18:58:09.018",
+          "level": "ERROR",
+          "runtime": "Python",
+          "message": "auth.token.expired status=401",
+          "service": "auth-api",
+          "traceId": "tr_9f82a1c4",
+          "payload": "{\n  \"service\": \"auth-api\",\n  \"runtime\": \"python-3.12\",\n  \"trace_id\": \"tr_9f82a1c4\",\n  \"status\": 401,\n  \"error\": \"SignatureExpired\"\n}"
+        },
+        {
+          "id": "log-4",
+          "timestamp": "18:58:11.290",
+          "level": "INFO",
+          "runtime": "C# .NET",
+          "message": "orders.worker.processed count=14",
+          "service": "orders-worker",
+          "traceId": "tr_55c0e71",
+          "payload": "{\n  \"service\": \"orders-worker\",\n  \"runtime\": \"dotnet-8.0\",\n  \"trace_id\": \"tr_55c0e71\",\n  \"batch_size\": 14,\n  \"wal_offset\": 98440\n}"
+        }
+      ]
     }
   },
-  "dailyFlow": {
-    "heading": "Was Lognory den ganzen Tag für Sie übernimmt",
-    "subcopy": "Von der Ladenöffnung bis zum Feierabend hält der Assistent Routineaufgaben geordnet und fragt bei wichtigen Entscheidungen nach.",
-    "sampleTag": "Beispielablauf",
-    "periods": [
+  "sdk": {
+    "heading": "In Minuten mit Ihren Python- & C#-Projekten verbinden",
+    "subcopy": "Leiten Sie strukturierte Ereignisse direkt in Lognory, ohne Ihr bestehendes Python-Logging oder Ihre .NET-ILogger-/Serilog-Pipeline umzubauen.",
+    "pythonTab": "Python",
+    "csharpTab": "C# .NET",
+    "installLabel": "Installation",
+    "copyCode": "Code kopieren",
+    "copied": "Kopiert",
+    "specs": [
       {
-        "id": "morning",
-        "label": "Morgenstart",
-        "items": [
-          {
-            "title": "Nachtnachrichten bereits morgens sauber beantwortet",
-            "summary": "Beantwortet höflich Fragen zu Öffnungszeiten, Anfahrt oder Standardpreisen und legt Sonderwünsche für Ihren Morgenblick bereit.",
-            "control": "Wahlweise automatische Antwort oder Entwurfsmodus mit Ihrer Freigabe."
-          },
-          {
-            "title": "Einkaufsliste steht vor dem ersten Ansturm",
-            "summary": "Prüft den Verbrauch der letzten Tage, markiert knappe Waren und bereitet einen Bestellvorschlag beim Stammhändler vor.",
-            "control": "Es wird nichts bestellt, bevor Sie ausdrücklich zustimmen."
-          }
-        ]
+        "label": "Nicht-blockierend",
+        "value": "In-Memory-Ringpuffer und asynchrone WAL-Schreibvorgänge"
       },
       {
-        "id": "midday",
-        "label": "Tagesgeschäft",
-        "items": [
-          {
-            "title": "Kein Kunde wartet, kein Termin verfällt",
-            "summary": "Beantwortet WhatsApp-Anfragen, während Sie vor Ort bedienen, und füllt abgesagte Zeitfenster über Ihre Warteliste nach.",
-            "control": "Ihre Preis- und Rabattregeln werden strikt eingehalten."
-          },
-          {
-            "title": "Belege und Auftragsnotizen geordnet gesammelt",
-            "summary": "Bündelt Angaben aus abgeschlossenen Aufträgen oder Verkäufen, damit Rechnungsentwürfe griffbereit für die Buchhaltung liegen.",
-            "control": "Jeder Schritt steht übersichtlich in Ihrem digitalen Betriebsbuch."
-          }
-        ]
+        "label": "Indiziertes JSON",
+        "value": "Verschachtelte Attribute direkt ohne Regex durchsuchen"
       },
       {
-        "id": "evening",
-        "label": "Feierabend",
-        "items": [
-          {
-            "title": "Klare Tageszusammenfassung statt Zahlensalat",
-            "summary": "Abends erhalten Sie eine kurze Übersicht: beantwortete Kundenfragen, vergebene Termine und knappe Bestände auf einen Blick.",
-            "control": "Sie können jederzeit nachsehen, was Lognory erledigt hat."
-          },
-          {
-            "title": "Freundliche Erinnerung für morgige Termine",
-            "summary": "Sendet am Vorabend eine kurze Erinnerung an Kunden, damit Termine seltener vergessen werden.",
-            "control": "Sprache und Tonfall passen sich Ihrem Betrieb an."
-          }
-        ]
+        "label": "Laufzeit-Korrelation",
+        "value": "Eine trace_id von der Python-API bis zum C#-Worker verfolgen"
+      },
+      {
+        "label": "Flexibles Hosting",
+        "value": "Verwalteter Cloud-Tresor oder eigener Knoten in Ihrem Netz"
       }
     ]
   },
-  "howItWorks": {
-    "heading": "Kein Technikwissen nötig – in 3 Schritten startklar.",
-    "subcopy": "Kein Programmieren, keine komplizierten Menüs. Beschreiben Sie einfach kurz Ihren Betrieb.",
-    "steps": [
-      {
-        "stepLabel": "Schritt Eins",
-        "title": "Betrieb und Öffnungszeiten angeben",
-        "body": "Teilen Sie in wenigen Minuten Leistungen, Preise, Öffnungszeiten und Ihren gewünschten Umgangston mit."
-      },
-      {
-        "stepLabel": "Schritt Zwei",
-        "title": "Gewünschte Aufgaben auswählen",
-        "body": "Starten Sie nur mit WhatsApp und Terminen – oder ergänzen Sie jederzeit Bestandsinfos und Tagesberichte."
-      },
-      {
-        "stepLabel": "Schritt Drei",
-        "title": "Volle Kontrolle behalten",
-        "body": "Jede Antwort und jeder Vorschlag bleibt nachvollziehbar gespeichert; kritische Schritte warten auf Ihr Okay."
-      }
-    ]
-  },
-  "sectors": {
-    "heading": "Passende Hilfe für jedes lokale Gewerbe",
-    "subcopy": "Wählen Sie Ihre Branche und sehen Sie ein alltagsnahes Beispiel für Lognory im Einsatz.",
-    "sampleTag": "Beispiel aus dem Betrieb",
-    "labels": {
-      "customer": "Kunde / Situation",
-      "assistant": "Was Lognory erledigt",
-      "result": "Nutzen für Ihren Betrieb"
-    },
+  "features": {
+    "heading": "Ursachen erkennen statt im Rauschen suchen",
+    "subcopy": "Verabschieden Sie sich von grep in Textdateien und analysieren Sie Dienste anhand typisierter Ereignisse.",
     "items": [
       {
-        "id": "cafe",
-        "title": "Café & Bäckerei",
-        "tagline": "Gruppenanfragen, Bestand & Abendbericht",
-        "customer": "Morgens gingen Fragen zu glutenfreiem Gebäck und einem Catering-Paket für 40 Personen ein.",
-        "assistant": "Nannte sofort das aktuelle Sortiment und legte ein passendes Angebot für das Catering zur Freigabe vor.",
-        "result": "Großauftrag gesichert, ohne hinter der Theke wegzugehen – und abends eine Erinnerung für frische Milch erhalten."
+        "title": "Echtzeit-Live-Tail",
+        "body": "Beobachten Sie eingehende Log-Zeilen Ihrer Python- und .NET-Dienste flüssig in einer zentralen Ansicht.",
+        "query": "stream --service billing-api --follow"
       },
       {
-        "id": "salon",
-        "title": "Friseursalon & Studio",
-        "tagline": "Ausfälle nachbesetzen & Termin-Erinnerung",
-        "customer": "Ein Termin um 15:00 Uhr wurde kurzfristig abgesagt, während alle Stühle besetzt waren.",
-        "assistant": "Informierte zwei Kunden auf der Tages-Warteliste und buchte die erste Zusage direkt in den freien Zeitraum.",
-        "result": "Kein Leerlauf am Stuhl und kein verpasster Anruf."
+        "title": "Strukturierte Abfragesprache",
+        "body": "Filtern Sie direkt nach JSON-Feldern wie Statuscode, Laufzeit oder Antwortzeit.",
+        "query": "level:ERROR AND status>=500 AND duration_ms>400"
       },
       {
-        "id": "repair",
-        "title": "Werkstatt & Reparaturdienst",
-        "tagline": "Statusmeldungen & vorbereitete Rechnungen",
-        "customer": "Ein Kunde fragte per Nachricht, ob sein Fahrzeug heute fertig wird und wie hoch der Betrag ist.",
-        "assistant": "Prüfte den laufenden Auftrag, bestätigte den freigegebenen Teilepreis und nannte die genaue Abholzeit.",
-        "result": "Deutlich weniger Rückfragen am Telefon und ein fertiger Belegentwurf bei Abholung."
+        "title": "Python- & C#-Trace-Verknüpfung",
+        "body": "Verfolgen Sie einen Request von FastAPI bis zum .NET-Hintergrundworker über eine gemeinsame trace_id.",
+        "query": "trace_id:\"tr_9f82a1c4\" | sort timestamp asc"
       },
       {
-        "id": "retail",
-        "title": "Einzelhandel & Boutique",
-        "tagline": "Größenauskunft, Reservierung & Versand",
-        "customer": "Eine Kundin fragte nach Größe M einer Jacke aus dem Schaufenster und der Lieferzeit.",
-        "assistant": "Prüfte das letzte verfügbare Stück, bestätigte den heutigen Versand und legte eine Reservierungsnotiz an.",
-        "result": "Doppelverkäufe vermieden und aus einer kurzen Frage einen sicheren Kauf gemacht."
+        "title": "Sofortige Fehleralarme",
+        "body": "Erhalten Sie Benachrichtigungen, sobald bestimmte Fehlerraten oder Ausnahmen ansteigen.",
+        "query": "alert when count(level:ERROR) > 10 in 1m"
+      }
+    ]
+  },
+  "pipeline": {
+    "heading": "Vom Code zum indizierten Speicher in drei Schritten",
+    "subcopy": "Schlank aufgebaut – ohne komplexe Collector-Cluster verwalten zu müssen.",
+    "steps": [
+      {
+        "label": "Schritt 1",
+        "title": "Python- oder .NET-SDK einbinden",
+        "body": "Über pip oder NuGet installieren und den Lognory-Endpunkt einmalig konfigurieren."
+      },
+      {
+        "label": "Schritt 2",
+        "title": "Asynchron gepuffert übertragen",
+        "body": "Ereignisse landen sicher im Speicherpuffer und werden komprimiert im Hintergrund übertragen."
+      },
+      {
+        "label": "Schritt 3",
+        "title": "Live überwachen und speichern",
+        "body": "Logs stehen sofort im Live-Monitor zur Verfügung und bleiben langfristig durchsuchbar."
       }
     ]
   },
   "faq": {
-    "heading": "Klare Antworten auf häufige Fragen",
+    "heading": "Häufige technische Fragen",
     "items": [
       {
-        "q": "Kann der Assistent falsche Preise nennen oder etwas ohne mein Wissen zusagen?",
-        "a": "Nein. Preise, Rabattgrenzen und Regeln legen Sie vorab fest. Bei Sonderwünschen oder Unsicherheiten fragt Lognory zuerst bei Ihnen nach."
+        "q": "Verlangsamt Lognory meine Python- oder C#-Endpunkte?",
+        "a": "Nein. Beide SDKs puffern Ereignisse im Arbeitsspeicher und übertragen sie asynchron über einen Hintergrund-Worker."
       },
       {
-        "q": "Ich kenne mich mit Technik kaum aus – schaffe ich die Einrichtung?",
-        "a": "Ja. Sie brauchen weder Code noch technische Vorkenntnisse. Sie geben lediglich Ihre Betriebsdaten an; wir begleiten Sie auf Wunsch beim Start."
+        "q": "Ist es mit Python logging und .NET ILogger / Serilog kompatibel?",
+        "a": "Ja. Nutzen Sie Lognory als Python logging.Handler oder als .NET ILogger-Provider bzw. Serilog-Sink ohne Code-Umbau."
       },
       {
-        "q": "Sehe ich immer, was Lognory tagsüber geschrieben hat?",
-        "a": "Ja. Alle Nachrichten, Terminänderungen und Vorschläge stehen übersichtlich in Ihrem Aktivitätsbuch auf dem Smartphone."
+        "q": "Können wir Lognory selbst hosten?",
+        "a": "Ja. Lognory lässt sich sowohl verwaltet in der Cloud als auch als eigener Speicherknoten in Ihrer Infrastruktur betreiben."
       },
       {
-        "q": "Antwortet Lognory auch internationalen Gästen?",
-        "a": "Ja. Deutsch, Englisch und Türkisch werden sicher verstanden und in der Sprache des Kunden beantwortet."
+        "q": "Warum strukturiertes JSON statt einfacher Textdateien?",
+        "a": "Typisierte Felder wie status, trace_id oder duration_ms werden direkt indiziert und lassen sich ohne komplexe Regex-Ausdrücke abfragen."
       }
     ]
   },
-  "waitlist": {
-    "heading": "Platz für Ihren Betrieb sichern",
-    "subcopy": "Gehören Sie zu den ersten lokalen Betrieben, die Lognory testen. Wir unterstützen Sie persönlich beim Start.",
-    "highlights": [
-      "Alltagsfertiger Betriebs-Assistent ohne Fachjargon",
-      "Bevorzugter Zugang für WhatsApp, Termine & Abendbericht",
-      "Persönliche Einführung passend zu Ihrem Gewerbe"
-    ],
-    "emailLabel": "E-Mail-Adresse",
-    "emailPlaceholder": "inhaber@betrieb.de",
-    "businessTypeLabel": "Ihre Betriebsart",
-    "noteLabel": "Optionale Notiz",
-    "notePlaceholder": "Welche tägliche Aufgabe kostet Sie aktuell am meisten Zeit?",
-    "submitCta": "Auf die Warteliste",
-    "submitting": "Wird gesendet...",
-    "successTitle": "Sie stehen auf der Liste",
-    "successBody": "Ihre E-Mail-Adresse ist für den frühen Zugang vorgemerkt. Wir melden uns direkt, sobald die ersten Betriebe starten.",
-    "duplicateTitle": "Bereits eingetragen",
-    "duplicateBody": "Diese E-Mail-Adresse steht bereits auf unserer Warteliste. Wir halten Sie auf dem Laufenden.",
-    "errorInvalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "errorGeneric": "Beim Speichern ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
-    "privacyNote": "Wird ausschließlich für Startinformationen und den frühen Zugang verwendet."
-  },
-  "devBridge": {
-    "title": "Sie entwickeln selbst Software?",
-    "description": "Entdecken Sie unsere eigenständige Python- & C#-Log-Speicherplattform als Zusatzdienst.",
-    "cta": "Zur Lognory Log-Plattform"
-  },
-  "logPlatform": {
-    "meta": {
-      "title": "Lognory Log-Plattform — Python & C# Log-Speicher-Engine",
-      "description": "Strukturierte Log-Speicherplattform für Python und C# (.NET). Eigenständig nutzbar oder direkt mit Lognory KI-Agenten verknüpft.",
-      "keywords": "Python Log Speicher, C# Logging SDK, .NET strukturierte Logs, Lognory"
-    },
-    "hero": {
-      "backLink": "Zurück zur KI für Betriebe",
-      "heading": "Strukturierte Log-Speicherung für Ihre Python- und C#-Dienste.",
-      "subtitle": "Die Lognory Log-Plattform speichert und indiziert Ereignisse Ihrer Anwendungen mit hoher Geschwindigkeit – eigenständig oder verbunden mit Lognory KI-Workflows.",
-      "ctaPrimary": "Entwickler-Warteliste",
-      "ctaSecondary": "SDK-Beispiele ansehen"
-    },
-    "pillars": [
-      {
-        "title": "Eigenständig oder mit KI-Agenten",
-        "body": "Nutzen Sie die Plattform rein als Python- & .NET-Log-Tresor oder verknüpfen Sie Trace-IDs mit Lognory-Betriebsabläufen."
-      },
-      {
-        "title": "Indiziertes JSON & Korrelation",
-        "body": "Durchsuchen Sie typisierte Felder und verfolgen Sie Anfragen über Worker und APIs hinweg."
-      },
-      {
-        "title": "Asynchrone Pufferung",
-        "body": "Nicht-blockierendes WAL-Batching schützt Ihre produktiven Antwortzeiten."
-      }
-    ],
-    "inspector": {
-      "title": "Strukturierter Log-Tresor",
-      "simulationTag": "Beispiel-Stream",
-      "searchPlaceholder": "Ereignis, Dienst oder trace_id suchen...",
-      "filters": {
-        "all": "Alle",
-        "python": "Python SDK",
-        "csharp": "C# Worker",
-        "agent": "Agenten-Link"
-      },
-      "empty": "Keine passenden Beispieleinträge gefunden.",
-      "inspectHint": "Zeile anklicken, um die JSON-Nutzlast zu prüfen",
-      "entries": [
-        {
-          "id": "lp-1",
-          "timestamp": "18:58:04.112",
-          "level": "INFO",
-          "source": "python",
-          "sourceLabel": "Python SDK",
-          "event": "billing.invoice.persisted",
-          "summary": "18 Bestellpositionen durch Python-Worker gespeichert",
-          "traceId": "tr_89f1c",
-          "payload": "{\n  \"sdk\": \"lognory-python\",\n  \"runtime\": \"python 3.12\",\n  \"records\": 18,\n  \"wal_offset\": 98421,\n  \"trace_id\": \"tr_89f1c\"\n}"
-        },
-        {
-          "id": "lp-2",
-          "timestamp": "18:58:11.405",
-          "level": "WARN",
-          "source": "csharp",
-          "sourceLabel": "C# Worker",
-          "event": "pos.gateway.retry_succeeded",
-          "summary": ".NET-8-Dienst bei Versuch #2 wiederverbunden",
-          "traceId": "tr_42a0b",
-          "payload": "{\n  \"sdk\": \"Lognory.Client\",\n  \"runtime\": \".NET 8.0\",\n  \"attempt\": 2,\n  \"terminal_id\": \"POS-02\",\n  \"trace_id\": \"tr_42a0b\"\n}"
-        },
-        {
-          "id": "lp-3",
-          "timestamp": "18:58:19.890",
-          "level": "INFO",
-          "source": "agent",
-          "sourceLabel": "KI-Agent",
-          "event": "agent.whatsapp.order_confirmed",
-          "summary": "Assistenten-Aktion über trace_id mit Backend verknüpft",
-          "traceId": "tr_89f1c",
-          "payload": "{\n  \"agent\": \"shop-assistant\",\n  \"channel\": \"whatsapp\",\n  \"linked_service\": \"billing-api\",\n  \"trace_id\": \"tr_89f1c\"\n}"
-        }
-      ]
-    },
-    "sdk": {
-      "heading": "In Minuten mit Python und C# verbinden",
-      "subcopy": "Senden Sie strukturierte Ereignisse und Trace-Spans über schlanke native Pakete direkt in Lognory.",
-      "pythonTab": "Python 3.11+",
-      "csharpTab": "C# .NET 8+",
-      "installLabel": "Installation",
-      "copyCode": "Code kopieren",
-      "copied": "Kopiert",
-      "specs": [
-        {
-          "label": "Sprachpakete",
-          "value": "Offizielle lognory (PyPI) & Lognory.Client (NuGet) SDKs"
-        },
-        {
-          "label": "Schema & Suche",
-          "value": "Indizierte JSON-Dokumente und trace_id-Korrelation"
-        },
-        {
-          "label": "Flexibles Hosting",
-          "value": "Verwalteter Cloud-Tresor oder eigener Speicherknoten"
-        }
-      ]
-    },
-    "waitlist": {
-      "heading": "Auf die Entwickler-Warteliste",
-      "subcopy": "Sichern Sie sich frühen API-Zugang für unsere Python- und C#-Log-SDKs.",
-      "emailLabel": "Entwickler- / Arbeits-E-Mail",
-      "emailPlaceholder": "dev@unternehmen.de",
-      "stackLabel": "Bevorzugte Laufzeit",
-      "stacks": {
-        "python": "Python",
-        "csharp": "C# / .NET",
-        "both": "Python + C#",
-        "operations": "Agenten-Integration"
-      },
-      "noteLabel": "Projektnotiz (optional)",
-      "notePlaceholder": "Kurze Info zu Log-Volumen oder bestehendem Stack...",
-      "submitCta": "SDK-Zugang anfragen",
-      "submitting": "Wird gesendet..."
-    }
-  },
   "footer": {
-    "tagline": "Verständlicher KI-Assistent für kleine Betriebe, ergänzt durch eine Python- & C#-Log-Plattform.",
+    "tagline": "Hochgeschwindigkeits-Log-Monitor und strukturierter Log-Speicher für Python & C# (.NET).",
     "copyright": "© 2026 Lognory. Alle Rechte vorbehalten.",
     "languageLabel": "Sprache"
   }

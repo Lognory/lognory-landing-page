@@ -16,7 +16,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-50 bg-[#0F172A]/40 transition-opacity data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
+      "fixed inset-0 z-50 bg-black/70 backdrop-blur-xs transition-opacity data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
       className
     )}
     {...props}
@@ -34,7 +34,7 @@ const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-xs flex-col border-l border-[#E2E8F0] bg-white p-6 text-[#0F172A] focus:outline-none",
+        "fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-xs flex-col border-l border-[#1E2733] bg-[#0D1117] p-6 text-[#F8FAFC] focus:outline-none",
         className
       )}
       {...props}
@@ -42,7 +42,7 @@ const SheetContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close menu"
-        className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+        className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#2A3646] bg-[#11161D] text-[#94A3B8] transition-colors hover:bg-[#161D27] hover:text-white focus-visible:outline-2 focus-visible:outline-[#3B82F6]"
       >
         <X className="h-4 w-4" />
       </DialogPrimitive.Close>
@@ -57,7 +57,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-base font-semibold text-[#0F172A]", className)}
+    className={cn("text-base font-semibold text-[#F8FAFC]", className)}
     {...props}
   />
 ));
